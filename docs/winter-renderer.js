@@ -78,6 +78,90 @@
     : c === 45 || c === 48 ? 'fog' : c >= 2 ? 'cloud' : day === false ? 'moon' : 'sun';
   const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c; };
 
+  // ---------- языки интерфейса ----------
+  const DICT = {
+    ru: {
+      tzLocal: 'Мой часовой пояс',
+      tz: { 'Europe/Moscow': 'Москва', 'Asia/Bishkek': 'Бишкек', 'Asia/Almaty': 'Алматы', 'Asia/Tashkent': 'Ташкент', 'Asia/Dushanbe': 'Душанбе', 'Europe/Minsk': 'Минск',
+        'Europe/Kyiv': 'Киев', 'Asia/Yekaterinburg': 'Екатеринбург', 'Asia/Novosibirsk': 'Новосибирск', 'Asia/Vladivostok': 'Владивосток', 'Europe/Istanbul': 'Стамбул',
+        'Asia/Dubai': 'Дубай', 'Europe/Berlin': 'Берлин', 'Europe/London': 'Лондон', 'America/New_York': 'Нью-Йорк' },
+      happy: 'С Новым годом!', happyYear: (y) => `С Новым ${y} годом!`,
+      short: { d: 'дн', h: 'ч', m: 'мин', s: 'с' },
+      long: { d: (n) => plural(n, 'день', 'дня', 'дней'), h: (n) => plural(n, 'час', 'часа', 'часов'), m: (n) => plural(n, 'минута', 'минуты', 'минут'), s: (n) => plural(n, 'секунда', 'секунды', 'секунд') },
+      chipTitle: (y, label, off) => `Новый год ${y}${label ? ' по времени: ' + label + ' (' + off + ')' : ''}. Нажми — настройки`,
+      cdOff: 'Отсчёт выключен', cdDone: 'Праздник наступил', cdUntil: (y, label) => `до Нового ${y} года${label ? ' · ' + label : ''}`,
+      on: 'Зимний режим включён', off: (k) => `Зимний режим выключен · ${k} — вернуть`,
+      settings: 'Зимние настройки', settingsTitle: (k) => `Зимние настройки (${k} — вкл/выкл)`,
+      title: 'Зимний режим', cityPh: 'Город, например Бишкек',
+      cozy: 'Уютно', cozyT: 'Лёгкий снег, гирлянда, камин', blizzard: 'Метель', blizzardT: 'Сильный снег с ветром и вой ветра', minimal: 'Минимум', minimalT: 'Немного снега, без лишнего',
+      sBg: 'Фон', openFolder: 'Открыть папку', pick: 'Выбрать фото или видео', brightness: 'Яркость', blur: 'Размытие', slideshow: 'Слайд-шоу', kenBurns: 'Плавный наезд',
+      every: 'Смена через', sec: 'с', min: 'мин',
+      sWeather: 'Погода и сезон', season: 'Сезон', seasons: { auto: 'Авто', winter: 'Зима', spring: 'Весна', summer: 'Лето', autumn: 'Осень' },
+      weather: 'Погода', weathers: { light: 'Снежок', blizzard: 'Метель', flakes: 'Хлопья', clear: 'Ясно', real: 'За окном' },
+      refresh: 'Обновить', flakes: 'Снежинок', windMouse: 'Ветер от мышки', dayNight: 'День и ночь',
+      sHoliday: 'Праздник', countdown: 'Отсчёт до НГ', fireworks: 'Салют в полночь', fireworksSound: 'Звук салюта', garland: 'Гирлянда', snowman: 'Снеговики',
+      nyTz: 'Новый год по времени', garlandModes: { twinkle: 'Мерцает', chase: 'Бежит', steady: 'Горит' },
+      fwBtn: 'Салют', fwBtnT: 'Салют на 25 секунд', rehearsal: 'Репетиция Нового года', rehearsalT: 'Отсчёт 10 секунд и новогодний финал',
+      sReact: 'Реакции', agentReact: 'Агент работает', agentReactT: 'Пока агент работает — северное сияние и больше снега, закончил — салют',
+      sendVortex: 'Вихрь при отправке', typingFlakes: 'Снег при печати', focusMode: 'Не мешать при печати', focusModeT: 'Пока печатаешь, эффекты приглушаются',
+      sPlay: 'Интерактив', mouse: 'Реакция на мышку', clickBurst: 'Взрыв по клику', snowballs: 'Снежки', snowballsT: 'Двойной клик — бросить снежок',
+      fog: 'Запотевшее стекло', fogT: (a) => `Зажми ${a} и води мышкой`,
+      playNote: (a) => `Двойной клик — снежок. ${a} + мышь — рисовать по запотевшему стеклу. Клик по снеговику — разбить.`,
+      sFx: 'Эффекты', snow: 'Снег', piles: 'Сугробы', frost: 'Иней', icicles: 'Сосульки', theme: 'Тема Frost',
+      sSound: 'Звук', sounds: { off: 'Выкл', wind: 'Метель', fire: 'Камин' }, volume: 'Громкость', clickSound: 'Хруст снега',
+      sSys: 'Система', hotkey: (k) => 'Клавиша ' + k, hotkeyT: (k) => k + ' — быстро выключить или включить зиму',
+      autostart: 'Автозапуск', autostartT: 'Открывать Antigravity Winter при входе в систему', language: 'Язык',
+      langs: { auto: 'Авто', ru: 'Русский', en: 'English' },
+      foot: (k) => `Изменения сохраняются сами · ${k} — вкл/выкл`,
+      wxNoCity: 'Чтобы снег шёл как за окном, впиши свой город.', wxLoading: 'Погода загружается…', wxNotFound: 'Город не найден',
+      wxLine: (name, t, w, txt) => `${name}: ${t}°, ветер ${w} км/ч, ${txt}`,
+      wx: { clear: 'ясно', cloudy: 'облачно', fog: 'туман', rain: 'дождь', snow: 'снег', shower: 'ливень', snowfall: 'снегопад', storm: 'гроза', code: 'погода' },
+      noBg: 'Без фона', video: 'видео', trash: 'Убрать в корзину',
+    },
+    en: {
+      tzLocal: 'My time zone',
+      tz: { 'Europe/Moscow': 'Moscow', 'Asia/Bishkek': 'Bishkek', 'Asia/Almaty': 'Almaty', 'Asia/Tashkent': 'Tashkent', 'Asia/Dushanbe': 'Dushanbe', 'Europe/Minsk': 'Minsk',
+        'Europe/Kyiv': 'Kyiv', 'Asia/Yekaterinburg': 'Yekaterinburg', 'Asia/Novosibirsk': 'Novosibirsk', 'Asia/Vladivostok': 'Vladivostok', 'Europe/Istanbul': 'Istanbul',
+        'Asia/Dubai': 'Dubai', 'Europe/Berlin': 'Berlin', 'Europe/London': 'London', 'America/New_York': 'New York' },
+      happy: 'Happy New Year!', happyYear: (y) => `Happy New Year ${y}!`,
+      short: { d: 'd', h: 'h', m: 'm', s: 's' },
+      long: { d: (n) => (n === 1 ? 'day' : 'days'), h: (n) => (n === 1 ? 'hour' : 'hours'), m: (n) => (n === 1 ? 'minute' : 'minutes'), s: (n) => (n === 1 ? 'second' : 'seconds') },
+      chipTitle: (y, label, off) => `New Year ${y}${label ? ' in ' + label + ' (' + off + ')' : ''}. Click for settings`,
+      cdOff: 'Countdown is off', cdDone: 'The holiday is here', cdUntil: (y, label) => `until New Year ${y}${label ? ' · ' + label : ''}`,
+      on: 'Winter mode on', off: (k) => `Winter mode off · ${k} to bring it back`,
+      settings: 'Winter settings', settingsTitle: (k) => `Winter settings (${k} to toggle)`,
+      title: 'Winter mode', cityPh: 'City, e.g. Berlin',
+      cozy: 'Cozy', cozyT: 'Light snow, garland, fireplace', blizzard: 'Blizzard', blizzardT: 'Heavy snow, wind and a howling blizzard', minimal: 'Minimal', minimalT: 'A little snow, nothing extra',
+      sBg: 'Background', openFolder: 'Open folder', pick: 'Choose photo or video', brightness: 'Brightness', blur: 'Blur', slideshow: 'Slideshow', kenBurns: 'Slow zoom',
+      every: 'Change every', sec: 's', min: 'min',
+      sWeather: 'Weather and season', season: 'Season', seasons: { auto: 'Auto', winter: 'Winter', spring: 'Spring', summer: 'Summer', autumn: 'Autumn' },
+      weather: 'Weather', weathers: { light: 'Light', blizzard: 'Blizzard', flakes: 'Flakes', clear: 'Clear', real: 'Outside' },
+      refresh: 'Refresh', flakes: 'Snowflakes', windMouse: 'Wind from mouse', dayNight: 'Day and night',
+      sHoliday: 'Holiday', countdown: 'NY countdown', fireworks: 'Midnight fireworks', fireworksSound: 'Fireworks sound', garland: 'Garland', snowman: 'Snowmen',
+      nyTz: 'New Year in time zone', garlandModes: { twinkle: 'Twinkle', chase: 'Chase', steady: 'Steady' },
+      fwBtn: 'Fireworks', fwBtnT: '25 seconds of fireworks', rehearsal: 'New Year rehearsal', rehearsalT: 'A 10-second countdown and the New Year finale',
+      sReact: 'Reactions', agentReact: 'Agent at work', agentReactT: 'Northern lights and more snow while the agent works, fireworks when it is done',
+      sendVortex: 'Swirl on send', typingFlakes: 'Snow while typing', focusMode: 'Dim while typing', focusModeT: 'Effects dim while you type',
+      sPlay: 'Interactive', mouse: 'Mouse reactions', clickBurst: 'Burst on click', snowballs: 'Snowballs', snowballsT: 'Double-click to throw a snowball',
+      fog: 'Fogged glass', fogT: (a) => `Hold ${a} and move the mouse`,
+      playNote: (a) => `Double-click to throw a snowball. ${a} + mouse to draw on the fogged glass. Click a snowman to smash it.`,
+      sFx: 'Effects', snow: 'Snow', piles: 'Snowdrifts', frost: 'Frost', icicles: 'Icicles', theme: 'Frost theme',
+      sSound: 'Sound', sounds: { off: 'Off', wind: 'Blizzard', fire: 'Fireplace' }, volume: 'Volume', clickSound: 'Snow crunch',
+      sSys: 'System', hotkey: (k) => 'Shortcut ' + k, hotkeyT: (k) => k + ' quickly turns winter off or on',
+      autostart: 'Start at login', autostartT: 'Open Antigravity Winter when you log in', language: 'Language',
+      langs: { auto: 'Auto', ru: 'Русский', en: 'English' },
+      foot: (k) => `Changes save automatically · ${k} to toggle`,
+      wxNoCity: 'Enter your city to make it snow like outside.', wxLoading: 'Loading weather…', wxNotFound: 'City not found',
+      wxLine: (name, t, w, txt) => `${name}: ${t}°, wind ${w} km/h, ${txt}`,
+      wx: { clear: 'clear', cloudy: 'cloudy', fog: 'fog', rain: 'rain', snow: 'snow', shower: 'showers', snowfall: 'snowfall', storm: 'thunderstorm', code: 'weather' },
+      noBg: 'No background', video: 'video', trash: 'Move to Trash',
+    },
+  };
+  const resolveLang = (cfg) => { const l = (cfg && cfg.language) || 'auto'; if (l === 'ru' || l === 'en') return l;
+    return /^(ru|be|uk|kk|ky|tg|uz)/i.test(navigator.language || '') ? 'ru' : 'en'; };
+  let LANG = resolveLang(W.__agyWinterBootCfg);
+  const tr = (k) => { const v = DICT[LANG][k]; return v === undefined ? DICT.ru[k] : v; };
+
   // ---------- спрайты (рисуются один раз) ----------
   const sprite = (size, draw) => { const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size); return c; };
   const glow = (color, size = 48) => sprite(size, (g, s) => { const r = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
@@ -748,9 +832,9 @@
   }
 
   // ---------- верхняя плашка: погода и отсчёт до Нового года ----------
-  const TZS = [['local', 'Мой часовой пояс'], ['Europe/Moscow', 'Москва'], ['Asia/Bishkek', 'Бишкек'], ['Asia/Almaty', 'Алматы'], ['Asia/Tashkent', 'Ташкент'],
-    ['Asia/Dushanbe', 'Душанбе'], ['Europe/Minsk', 'Минск'], ['Europe/Kyiv', 'Киев'], ['Asia/Yekaterinburg', 'Екатеринбург'], ['Asia/Novosibirsk', 'Новосибирск'],
-    ['Asia/Vladivostok', 'Владивосток'], ['Europe/Istanbul', 'Стамбул'], ['Asia/Dubai', 'Дубай'], ['Europe/Berlin', 'Берлин'], ['Europe/London', 'Лондон'], ['America/New_York', 'Нью-Йорк']];
+  const TZ_IDS = ['local', 'Europe/Moscow', 'Asia/Bishkek', 'Asia/Almaty', 'Asia/Tashkent', 'Asia/Dushanbe', 'Europe/Minsk', 'Europe/Kyiv', 'Asia/Yekaterinburg',
+    'Asia/Novosibirsk', 'Asia/Vladivostok', 'Europe/Istanbul', 'Asia/Dubai', 'Europe/Berlin', 'Europe/London', 'America/New_York'];
+  const tzName = (id) => (id === 'local' ? tr('tzLocal') : tr('tz')[id] || id.split('/').pop().replace(/_/g, ' '));
   const localTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return ''; } })();
   function tzOffset(tz) {
     try { const p = new Intl.DateTimeFormat('en-US', { timeZone: tz === 'local' ? undefined : tz, timeZoneName: 'shortOffset' }).formatToParts(new Date());
@@ -770,7 +854,7 @@
     const wall = Date.UTC(z.y, z.mo - 1, z.d, z.h, z.mi, z.s) + now.getMilliseconds();
     return { left: Date.UTC(z.y + 1, 0, 1) - wall, jan1: z.mo === 1 && z.d === 1, year: z.y + 1, cur: z.y, firstMinute: z.mo === 1 && z.d === 1 && z.h === 0 && z.mi === 0 };
   }
-  const tzLabel = () => { const tz = C('countdownTz', 'local'); if (tz === 'local') return ''; const f = TZS.find((x) => x[0] === tz); return f ? f[1] : tz.split('/').pop().replace(/_/g, ' '); };
+  const tzLabel = () => { const tz = C('countdownTz', 'local'); return tz === 'local' ? '' : tzName(tz); };
   const p2 = (v) => String(v).padStart(2, '0');
   let prevLeft = null, bigShown = null, nyHold = 0;
   function bigText(text, cls) {
@@ -782,7 +866,7 @@
   }
   function newYear(year) {
     S.nyYear = year;
-    bigText('С Новым годом!', 'ny'); nyHold = performance.now() + 7000;
+    bigText(tr('happy'), 'ny'); nyHold = performance.now() + 7000;
     if (C('fireworks', true)) FW.start('finale', S.rehearsal ? 45 : 95, String(year));
     Sound.chime();
   }
@@ -796,18 +880,17 @@
     const msg = el('span', { class: 'agw-cd-msg' }); msg.hidden = true; wrap.appendChild(msg);
     return { wrap, units, msg, size };
   }
-  const SHORT = { d: () => 'дн', h: () => 'ч', m: () => 'мин', s: () => 'с' };
-  const LONG = { d: (n) => plural(n, 'день', 'дня', 'дней'), h: (n) => plural(n, 'час', 'часа', 'часов'), m: (n) => plural(n, 'минута', 'минуты', 'минут'), s: (n) => plural(n, 'секунда', 'секунды', 'секунд') };
+
   function renderCd(ref, cd) {
     if (cd.msg) { ref.msg.textContent = cd.msg; ref.msg.hidden = false; for (const k in ref.units) ref.units[k].u.hidden = true; return; }
     ref.msg.hidden = true;
-    const show = cd.d >= 1 ? 'dhm' : 'hms', names = ref.size === 'lg' ? LONG : SHORT;
+    const show = cd.d >= 1 ? 'dhm' : 'hms', lg = ref.size === 'lg';
     for (const k of ['d', 'h', 'm', 's']) {
       const x = ref.units[k]; x.u.hidden = !show.includes(k);
       if (x.u.hidden) continue;
       const v = k === 'd' ? String(cd.d) : p2(cd[k]);
       if (x.n.textContent !== v) { x.n.textContent = v; x.n.classList.remove('flip'); void x.n.offsetWidth; x.n.classList.add('flip'); }
-      const lab = names[k](cd[k]); if (x.l.textContent !== lab) x.l.textContent = lab;
+      const lab = lg ? tr('long')[k](cd[k]) : tr('short')[k]; if (x.l.textContent !== lab) x.l.textContent = lab;
     }
   }
   function tickChip() {
@@ -821,7 +904,7 @@
     const label = tzLabel();
     let cd = null;
     if (C('countdown', true)) {
-      if (u.jan1 && !S.rehearsal) cd = { msg: `С Новым ${u.cur} годом!` };
+      if (u.jan1 && !S.rehearsal) cd = { msg: tr('happyYear')(u.cur) };
       else if (left >= 0) cd = { d: Math.floor(left / 864e5), h: Math.floor(left / 36e5) % 24, m: Math.floor(left / 6e4) % 60, s: Math.floor(left / 1e3) % 60 };
     }
     // плашка в верхней панели
@@ -836,12 +919,12 @@
     UI.chipNy.hidden = !cd;
     if (cd) renderCd(UI.chipCd, cd);
     UI.chipTz.hidden = !(cd && label && !cd.msg); UI.chipTz.textContent = label;
-    UI.chip.title = `Новый год ${year}${label ? ' по времени: ' + label + ' (' + tzOffset(C('countdownTz', 'local')) + ')' : ''}. Нажми — настройки`;
+    UI.chip.title = tr('chipTitle')(year, label, tzOffset(C('countdownTz', 'local')));
     // крупный отсчёт в шапке панели
     if (UI.heroCd) {
       UI.hero.classList.toggle('nocd', !cd);
       if (cd) renderCd(UI.heroCd, cd);
-      UI.heroLbl.textContent = !cd ? 'Отсчёт выключен' : cd.msg ? 'Праздник наступил' : `до Нового ${year} года${label ? ' · ' + label : ''}`;
+      UI.heroLbl.textContent = !cd ? tr('cdOff') : cd.msg ? tr('cdDone') : tr('cdUntil')(year, label);
     }
     // последние 10 секунд — большие цифры, в полночь — финал
     const now = performance.now();
@@ -909,7 +992,7 @@
       if (C('hotkey', true) && e.altKey && e.shiftKey && !e.metaKey && !e.ctrlKey && e.code === 'KeyW') {
         e.preventDefault(); e.stopPropagation();
         const v = C('enabled', true) === false;
-        change('enabled', v); toast(v ? 'Зимний режим включён' : 'Зимний режим выключен · ' + KEY + ' — вернуть');
+        change('enabled', v); toast(v ? tr('on') : tr('off')(KEY));
         return;
       }
       const t = e.target;
@@ -1026,7 +1109,8 @@
   }
 
   function buildUI() {
-    const btn = el('button', { class: 'agw-btn', type: 'button', title: 'Зимние настройки (' + KEY + ' — вкл/выкл)', 'aria-label': 'Зимние настройки', onclick: () => setOpen(!UI.open) }, [flakeIcon(16)]);
+    UI.lang = LANG; UI.ctl = [];
+    const btn = el('button', { class: 'agw-btn', type: 'button', title: tr('settingsTitle')(KEY), 'aria-label': tr('settings'), onclick: () => setOpen(!UI.open) }, [flakeIcon(16)]);
     const chipWxIcon = el('span', { class: 'agw-wi' }), chipTemp = el('b', { class: 'agw-temp' }), chipCity = el('span', { class: 'agw-cityn' });
     const chipWx = el('span', { class: 'agw-chip-wx' }, [chipWxIcon, chipTemp, chipCity]);
     const chipSep = el('span', { class: 'agw-chip-sep' });
@@ -1060,7 +1144,7 @@
     master.addEventListener('change', () => change('enabled', master.checked, true));
     UI.ctl.push({ key: 'enabled', def: true, kind: 'bool', input: master });
     const thumbs = el('div', { class: 'agw-thumbs' });
-    const city = el('input', { type: 'text', class: 'agw-text', placeholder: 'Город, например Бишкек', maxlength: '60', spellcheck: 'false' });
+    const city = el('input', { type: 'text', class: 'agw-text', placeholder: tr('cityPh'), maxlength: '60', spellcheck: 'false' });
     city.addEventListener('change', () => change('weatherCity', city.value.trim(), true));
     city.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') city.blur(); });
     UI.ctl.push({ key: 'weatherCity', def: '', kind: 'text', input: city });
@@ -1069,70 +1153,72 @@
     autostart.addEventListener('change', () => send({ type: 'autostart', on: autostart.checked }));
     const pct = (v) => Math.round(v * 100) + '%';
 
-    const panel = el('div', { class: 'agw-panel', role: 'dialog', 'aria-label': 'Зимние настройки' }, [
+    const panel = el('div', { class: 'agw-panel', role: 'dialog', 'aria-label': tr('settings') }, [
       el('div', { class: 'agw-hero' }, [
         art,
         el('div', { class: 'agw-hero-top' }, [
-          el('div', { class: 'agw-title' }, [el('span', { class: 'agw-logo' }, [flakeIcon(16)]), el('div', {}, [el('div', { class: 'agw-t1', text: 'Зимний режим' }), el('div', { class: 'agw-t2', text: 'Antigravity Winter' })])]),
+          el('div', { class: 'agw-title' }, [el('span', { class: 'agw-logo' }, [flakeIcon(16)]), el('div', {}, [el('div', { class: 'agw-t1', text: tr('title') }), el('div', { class: 'agw-t2', text: 'Antigravity Winter' })])]),
           master]),
         el('div', { class: 'agw-hero-cd' }, [heroCd.wrap, heroLbl]),
       ]),
       el('div', { class: 'agw-presets' }, [
-        el('button', { type: 'button', title: 'Лёгкий снег, гирлянда, камин', onclick: () => send({ type: 'preset', name: 'cozy' }) }, [ic(I.mug, 18), el('span', { text: 'Уютно' })]),
-        el('button', { type: 'button', title: 'Сильный снег с ветром и вой ветра', onclick: () => send({ type: 'preset', name: 'blizzard' }) }, [ic(I.wind, 18), el('span', { text: 'Метель' })]),
-        el('button', { type: 'button', title: 'Немного снега, без лишнего', onclick: () => send({ type: 'preset', name: 'minimal' }) }, [ic(I.star, 18), el('span', { text: 'Минимум' })]),
+        el('button', { type: 'button', title: tr('cozyT'), onclick: () => send({ type: 'preset', name: 'cozy' }) }, [ic(I.mug, 18), el('span', { text: tr('cozy') })]),
+        el('button', { type: 'button', title: tr('blizzardT'), onclick: () => send({ type: 'preset', name: 'blizzard' }) }, [ic(I.wind, 18), el('span', { text: tr('blizzard') })]),
+        el('button', { type: 'button', title: tr('minimalT'), onclick: () => send({ type: 'preset', name: 'minimal' }) }, [ic(I.star, 18), el('span', { text: tr('minimal') })]),
       ]),
-      section('bg', 'Фон', I.image, [
-        el('div', { class: 'agw-row-r' }, [el('button', { class: 'agw-link', type: 'button', text: 'Открыть папку', onclick: () => send({ type: 'openFolder' }) })]),
+      section('bg', tr('sBg'), I.image, [
+        el('div', { class: 'agw-row-r' }, [el('button', { class: 'agw-link', type: 'button', text: tr('openFolder'), onclick: () => send({ type: 'openFolder' }) })]),
         thumbs,
-        el('button', { class: 'agw-add', type: 'button', onclick: () => send({ type: 'pick' }) }, [el('span', { class: 'agw-plus', text: '+' }), el('span', { text: 'Выбрать фото или видео' })]),
-        slider('backgroundOpacity', 'Яркость', 0.05, 1, 0.05, 0.22, pct),
-        slider('backgroundBlur', 'Размытие', 0, 20, 1, 0, (v) => v + ' px'),
-        el('div', { class: 'agw-grid' }, [toggle('slideshow', 'Слайд-шоу', false), toggle('kenBurns', 'Плавный наезд')]),
-        slider('slideshowSeconds', 'Смена через', 5, 600, 5, 60, (v) => v < 60 ? v + ' с' : Math.round(v / 6) / 10 + ' мин'),
+        el('button', { class: 'agw-add', type: 'button', onclick: () => send({ type: 'pick' }) }, [el('span', { class: 'agw-plus', text: '+' }), el('span', { text: tr('pick') })]),
+        slider('backgroundOpacity', tr('brightness'), 0.05, 1, 0.05, 0.22, pct),
+        slider('backgroundBlur', tr('blur'), 0, 20, 1, 0, (v) => v + ' px'),
+        el('div', { class: 'agw-grid' }, [toggle('slideshow', tr('slideshow'), false), toggle('kenBurns', tr('kenBurns'))]),
+        slider('slideshowSeconds', tr('every'), 5, 600, 5, 60, (v) => v < 60 ? v + ' ' + tr('sec') : Math.round(v / 6) / 10 + ' ' + tr('min')),
       ]),
-      section('weather', 'Погода и сезон', I.cloudSnow, [
-        el('div', { class: 'agw-lbl', text: 'Сезон' }),
-        seg('season', [['auto', 'Авто'], ['winter', 'Зима'], ['spring', 'Весна'], ['summer', 'Лето'], ['autumn', 'Осень']], 'winter'),
-        el('div', { class: 'agw-lbl', text: 'Погода' }),
-        seg('weather', [['light', 'Снежок'], ['blizzard', 'Метель'], ['flakes', 'Хлопья'], ['clear', 'Ясно'], ['real', 'За окном']], 'light'),
-        el('div', { class: 'agw-city' }, [city, el('button', { type: 'button', class: 'agw-mini', text: 'Обновить', onclick: () => send({ type: 'weatherRefresh' }) })]),
+      section('weather', tr('sWeather'), I.cloudSnow, [
+        el('div', { class: 'agw-lbl', text: tr('season') }),
+        seg('season', ['auto', 'winter', 'spring', 'summer', 'autumn'].map((v) => [v, tr('seasons')[v]]), 'winter'),
+        el('div', { class: 'agw-lbl', text: tr('weather') }),
+        seg('weather', ['light', 'blizzard', 'flakes', 'clear', 'real'].map((v) => [v, tr('weathers')[v]]), 'light'),
+        el('div', { class: 'agw-city' }, [city, el('button', { type: 'button', class: 'agw-mini', text: tr('refresh'), onclick: () => send({ type: 'weatherRefresh' }) })]),
         weatherNote,
-        slider('flakes', 'Снежинок', 0, 600, 10, 140, String),
-        el('div', { class: 'agw-grid' }, [toggle('windMouse', 'Ветер от мышки'), toggle('dayNight', 'День и ночь')]),
+        slider('flakes', tr('flakes'), 0, 600, 10, 140, String),
+        el('div', { class: 'agw-grid' }, [toggle('windMouse', tr('windMouse')), toggle('dayNight', tr('dayNight'))]),
       ]),
-      section('holiday', 'Праздник', I.gift, [
-        el('div', { class: 'agw-grid' }, [toggle('countdown', 'Отсчёт до НГ'), toggle('fireworks', 'Салют в полночь'), toggle('fireworksSound', 'Звук салюта'), toggle('garland', 'Гирлянда'), toggle('snowman', 'Снеговики')]),
-        el('div', { class: 'agw-lbl', text: 'Новый год по времени' }),
-        select('countdownTz', TZS.map(([v, l]) => [v, v === 'local' ? `${l}${localTz ? ' (' + (TZS.find((x) => x[0] === localTz) || [0, localTz.split('/').pop().replace(/_/g, ' ')])[1] + ')' : ''} · ${tzOffset('local')}` : `${l} · ${tzOffset(v)}`]), 'local'),
-        el('div', { class: 'agw-lbl', text: 'Гирлянда' }),
-        seg('garlandMode', [['twinkle', 'Мерцает'], ['chase', 'Бежит'], ['steady', 'Горит']], 'twinkle'),
+      section('holiday', tr('sHoliday'), I.gift, [
+        el('div', { class: 'agw-grid' }, [toggle('countdown', tr('countdown')), toggle('fireworks', tr('fireworks')), toggle('fireworksSound', tr('fireworksSound')), toggle('garland', tr('garland')), toggle('snowman', tr('snowman'))]),
+        el('div', { class: 'agw-lbl', text: tr('nyTz') }),
+        select('countdownTz', TZ_IDS.map((v) => [v, v === 'local' ? `${tr('tzLocal')}${localTz ? ' (' + tzName(TZ_IDS.includes(localTz) ? localTz : 'x/' + localTz.split('/').pop()) + ')' : ''} · ${tzOffset('local')}` : `${tzName(v)} · ${tzOffset(v)}`]), 'local'),
+        el('div', { class: 'agw-lbl', text: tr('garland') }),
+        seg('garlandMode', ['twinkle', 'chase', 'steady'].map((v) => [v, tr('garlandModes')[v]]), 'twinkle'),
         el('div', { class: 'agw-two' }, [
-          el('button', { class: 'agw-add', type: 'button', title: 'Салют на 25 секунд', onclick: () => { FW.start('mini', 25, String(nextYear())); setOpen(false); } }, [el('span', { text: 'Салют' })]),
-          el('button', { class: 'agw-add', type: 'button', title: 'Отсчёт 10 секунд и новогодний финал', onclick: () => { S.rehearsal = { end: performance.now() + 10400 }; prevLeft = null; setOpen(false); } }, [el('span', { text: 'Репетиция Нового года' })]),
+          el('button', { class: 'agw-add', type: 'button', title: tr('fwBtnT'), onclick: () => { FW.start('mini', 25, String(nextYear())); setOpen(false); } }, [el('span', { text: tr('fwBtn') })]),
+          el('button', { class: 'agw-add', type: 'button', title: tr('rehearsalT'), onclick: () => { S.rehearsal = { end: performance.now() + 10400 }; prevLeft = null; setOpen(false); } }, [el('span', { text: tr('rehearsal') })]),
         ]),
       ]),
-      section('react', 'Реакции', I.sparkle, [
-        el('div', { class: 'agw-grid' }, [toggle('agentReact', 'Агент работает', true, 'Пока агент работает — северное сияние и больше снега, закончил — салют'),
-          toggle('sendVortex', 'Вихрь при отправке'), toggle('typingFlakes', 'Снег при печати'), toggle('focusMode', 'Не мешать при печати', true, 'Пока печатаешь, эффекты приглушаются')]),
+      section('react', tr('sReact'), I.sparkle, [
+        el('div', { class: 'agw-grid' }, [toggle('agentReact', tr('agentReact'), true, tr('agentReactT')),
+          toggle('sendVortex', tr('sendVortex')), toggle('typingFlakes', tr('typingFlakes')), toggle('focusMode', tr('focusMode'), true, tr('focusModeT'))]),
       ]),
-      section('play', 'Интерактив', I.hand, [
-        el('div', { class: 'agw-grid' }, [toggle('mouse', 'Реакция на мышку'), toggle('clickBurst', 'Взрыв по клику'), toggle('snowballs', 'Снежки', true, 'Двойной клик — бросить снежок'), toggle('fog', 'Запотевшее стекло', true, 'Зажми ' + ALT + ' и води мышкой')]),
-        el('div', { class: 'agw-note', text: 'Двойной клик — снежок. ' + ALT + ' + мышь — рисовать по запотевшему стеклу. Клик по снеговику — разбить.' }),
+      section('play', tr('sPlay'), I.hand, [
+        el('div', { class: 'agw-grid' }, [toggle('mouse', tr('mouse')), toggle('clickBurst', tr('clickBurst')), toggle('snowballs', tr('snowballs'), true, tr('snowballsT')), toggle('fog', tr('fog'), true, tr('fogT')(ALT))]),
+        el('div', { class: 'agw-note', text: tr('playNote')(ALT) }),
       ]),
-      section('fx', 'Эффекты', I.flake, [
-        el('div', { class: 'agw-grid' }, [toggle('snow', 'Снег'), toggle('piles', 'Сугробы'), toggle('frost', 'Иней'), toggle('icicles', 'Сосульки'), toggle('theme', 'Тема Frost')]),
+      section('fx', tr('sFx'), I.flake, [
+        el('div', { class: 'agw-grid' }, [toggle('snow', tr('snow')), toggle('piles', tr('piles')), toggle('frost', tr('frost')), toggle('icicles', tr('icicles')), toggle('theme', tr('theme'))]),
       ]),
-      section('sound', 'Звук', I.sound, [
-        seg('sound', [['off', 'Выкл'], ['wind', 'Метель'], ['fire', 'Камин']], 'off'),
-        slider('soundVolume', 'Громкость', 0, 1, 0.05, 0.35, pct),
-        el('div', { class: 'agw-grid' }, [toggle('clickSound', 'Хруст снега', false)]),
+      section('sound', tr('sSound'), I.sound, [
+        seg('sound', ['off', 'wind', 'fire'].map((v) => [v, tr('sounds')[v]]), 'off'),
+        slider('soundVolume', tr('volume'), 0, 1, 0.05, 0.35, pct),
+        el('div', { class: 'agw-grid' }, [toggle('clickSound', tr('clickSound'), false)]),
       ]),
-      section('sys', 'Система', I.gear, [
-        el('div', { class: 'agw-grid' }, [toggle('hotkey', 'Клавиша ' + KEY, true, KEY + ' — быстро выключить или включить зиму'),
-          el('label', { class: 'agw-toggle', title: 'Открывать Antigravity Winter при входе в систему' }, [el('span', { text: 'Автозапуск' }), autostart])]),
+      section('sys', tr('sSys'), I.gear, [
+        el('div', { class: 'agw-grid' }, [toggle('hotkey', tr('hotkey')(KEY), true, tr('hotkeyT')(KEY)),
+          el('label', { class: 'agw-toggle', title: tr('autostartT') }, [el('span', { text: tr('autostart') }), autostart])]),
+        el('div', { class: 'agw-lbl', text: tr('language') }),
+        seg('language', ['auto', 'ru', 'en'].map((v) => [v, tr('langs')[v]]), 'auto'),
       ]),
-      el('div', { class: 'agw-foot', text: 'Изменения сохраняются сами · ' + KEY + ' — вкл/выкл' }),
+      el('div', { class: 'agw-foot', text: tr('foot')(KEY) }),
     ]);
     panel.hidden = true;
     const wrap = el('div', { id: 'agy-winter-ui' }, [btn, chip, panel, toastEl]);
@@ -1140,6 +1226,14 @@
     Object.assign(UI, { wrap, btn, chip, toast: toastEl, panel, thumbs, autostart, weatherNote, heroCd, heroLbl, hero: panel.querySelector('.agw-hero') });
     syncControls();
     if (UI.open) setOpen(true);
+  }
+  // язык поменялся — пересобираем панель и плашку с новыми подписями
+  function rebuildUI() {
+    UI.thumbUrls.forEach((u) => URL.revokeObjectURL(u)); UI.thumbUrls = [];
+    if (UI.wrap) UI.wrap.remove();
+    buildUI();
+    if (UI.state) { renderThumbs(UI.state); }
+    tickChip();
   }
   function syncControls() {
     if (!UI.panel) return;
@@ -1154,15 +1248,16 @@
     UI.panel.classList.toggle('agw-off', S.cfg.enabled === false);
     if (UI.state) UI.autostart.checked = !!UI.state.autostart;
     const wx = S.weather, city = (S.cfg.weatherCity || '').trim();
-    UI.weatherNote.textContent = !city ? 'Чтобы снег шёл как за окном, впиши свой город.'
-      : wx && wx.error ? wx.error
-      : wx && typeof wx.temp === 'number' ? `${wx.geo ? wx.geo.name : city}: ${Math.round(wx.temp)}°, ветер ${Math.round(wx.wind || 0)} км/ч, ${weatherText(wx.code)}`
-      : 'Погода загружается…';
+    UI.weatherNote.textContent = !city ? tr('wxNoCity')
+      : wx && wx.error ? tr('wxNotFound')
+      : wx && typeof wx.temp === 'number' ? tr('wxLine')(wx.geo ? wx.geo.name : city, Math.round(wx.temp), Math.round(wx.wind || 0), weatherText(wx.code))
+      : tr('wxLoading');
   }
   function weatherText(c) {
-    if (c === 0) return 'ясно'; if (c <= 3) return 'облачно'; if (c === 45 || c === 48) return 'туман';
-    if (c >= 51 && c <= 67) return 'дождь'; if (c >= 71 && c <= 77) return 'снег'; if (c >= 80 && c <= 82) return 'ливень';
-    if (c === 85 || c === 86) return 'снегопад'; if (c >= 95) return 'гроза'; return 'погода ' + c;
+    const w = tr('wx');
+    if (c === 0) return w.clear; if (c <= 3) return w.cloudy; if (c === 45 || c === 48) return w.fog;
+    if (c >= 51 && c <= 67) return w.rain; if (c >= 71 && c <= 77) return w.snow; if (c >= 80 && c <= 82) return w.shower;
+    if (c === 85 || c === 86) return w.snowfall; if (c >= 95) return w.storm; return w.code + ' ' + c;
   }
   function b64url(b64, type) {
     const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
@@ -1170,13 +1265,13 @@
   }
   function renderThumbs(state) {
     UI.thumbUrls.forEach((u) => URL.revokeObjectURL(u)); UI.thumbUrls = [];
-    const tiles = [el('button', { type: 'button', class: 'agw-thumb agw-none' + (state.selected === 'none' ? ' sel' : ''), title: 'Без фона', onclick: () => send({ type: 'select', name: 'none' }) }, [el('span', { text: 'Без фона' })])];
+    const tiles = [el('button', { type: 'button', class: 'agw-thumb agw-none' + (state.selected === 'none' ? ' sel' : ''), title: tr('noBg'), onclick: () => send({ type: 'select', name: 'none' }) }, [el('span', { text: tr('noBg') })])];
     for (const it of state.items) {
       const kids = [];
       if (it.thumb) { const img = el('img', { alt: '' }); img.src = b64url(it.thumb, 'image/png'); kids.push(img); }
       else kids.push(el('span', { text: it.name }));
-      if (it.kind === 'video') kids.push(el('span', { class: 'agw-badge', text: 'видео' }));
-      kids.push(el('span', { class: 'agw-del', role: 'button', title: 'Убрать в корзину', text: '×', onclick: (e) => { e.stopPropagation(); send({ type: 'remove', name: it.name }); } }));
+      if (it.kind === 'video') kids.push(el('span', { class: 'agw-badge', text: tr('video') }));
+      kids.push(el('span', { class: 'agw-del', role: 'button', title: tr('trash'), text: '×', onclick: (e) => { e.stopPropagation(); send({ type: 'remove', name: it.name }); } }));
       tiles.push(el('button', { type: 'button', class: 'agw-thumb' + (state.selected === it.name ? ' sel' : ''), title: it.name, onclick: () => send({ type: 'select', name: it.name }) }, kids));
     }
     UI.thumbs.replaceChildren(...tiles);
@@ -1186,6 +1281,8 @@
   const api = {
     init(cfg) {
       S.cfg = cfg || {};
+      LANG = resolveLang(S.cfg);
+      if (UI.wrap && UI.lang !== LANG) rebuildUI();
       const enabled = S.cfg.enabled !== false;
       document.documentElement.classList.toggle('agw-theme', enabled && S.cfg.theme !== false);
       syncControls(); tickChip();

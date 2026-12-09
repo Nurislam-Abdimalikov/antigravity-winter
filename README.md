@@ -16,7 +16,7 @@
 <a href="#-установка"><img src="https://img.shields.io/badge/macOS-✓-7FD3FF?style=for-the-badge&logo=apple&logoColor=white&labelColor=0F2546" alt="macOS"></a>
 <a href="#-windows"><img src="https://img.shields.io/badge/Windows-beta-7FD3FF?style=for-the-badge&logo=windows&logoColor=white&labelColor=0F2546" alt="Windows"></a>
 <a href="#-linux"><img src="https://img.shields.io/badge/Linux-beta-7FD3FF?style=for-the-badge&logo=linux&logoColor=white&labelColor=0F2546" alt="Linux"></a>
-<a href="https://nurislam-abdimalikov.github.io/antigravity-winter/"><img src="https://img.shields.io/badge/демо-открыть_в_браузере-FFD27A?style=for-the-badge&logo=googlechrome&logoColor=0B1522&labelColor=FFE7A8" alt="Демо"></a>
+<a href="https://nurislam-abdimalikov.github.io/antigravity-winter/?lang=ru"><img src="https://img.shields.io/badge/демо-открыть_в_браузере-FFD27A?style=for-the-badge&logo=googlechrome&logoColor=0B1522&labelColor=FFE7A8" alt="Демо"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/лицензия-MIT-7FD3FF?style=for-the-badge&labelColor=0F2546" alt="MIT"></a>
 <img src="https://img.shields.io/badge/файлы_Antigravity-не_меняются-8FE3C0?style=for-the-badge&labelColor=0F2546" alt="Не меняет файлы приложения">
 
@@ -76,6 +76,9 @@
 
 ### 🖼 Свои фото и видео на фоне
 Нажми **«Выбрать фото или видео»** в панели — и картинка или зацикленное видео встанет за интерфейсом. Можно включить **слайд-шоу** из нескольких фонов с плавной сменой и **медленным наездом** на фото, настроить яркость и размытие. Поддерживаются JPG, PNG, GIF, WebP, AVIF, MP4, MOV, WebM — до 300 МБ.
+
+### 🌍 Русский и английский
+Панель, отсчёт, подсказки и финал «С Новым годом!» есть на **русском** и **английском**. По умолчанию язык берётся из системы, переключить можно в разделе **«Система» → «Язык»**.
 
 ### 🔊 Звук (по желанию)
 Вой метели или потрескивание камина, хруст снега при клике и **настоящий звук салюта**: свист ракеты, глухой «бабах» с задержкой, как издалека, и треск искр. Всё синтезируется на лету — никаких аудиофайлов.
@@ -219,6 +222,7 @@ powershell -ExecutionPolicy Bypass -File install.ps1 -Open # Windows
 | `slideshow`, `slideshowSeconds`, `kenBurns` | `false`, `60`, `true` | слайд-шоу, интервал, плавный наезд |
 | `sound`, `soundVolume`, `clickSound` | `"off"`, `0.35`, `false` | `off`, `wind`, `fire`; громкость; хруст снега |
 | `hotkey` | `true` | клавиша ⌥⇧W / Alt+Shift+W |
+| `language` | `"auto"` | `auto` (как в системе), `ru`, `en` |
 
 </details>
 
@@ -323,7 +327,7 @@ antigravity-winter/
 
 После установки код живёт в `~/.antigravity-winter`. Правишь `winter.css` или `winter-renderer.js` там — окно обновляется на лету, Antigravity перезапускать не нужно. Даже `winter-main.js` перезагружает сам себя.
 
-Демо в браузере: `python3 -m http.server 8765 --directory docs`, затем открой <http://127.0.0.1:8765>. Скриншоты для README: `node tools/shoot.mjs`.
+Демо в браузере: `python3 -m http.server 8765 --directory docs`, затем открой <http://127.0.0.1:8765>. Скриншоты для README на обоих языках: `node tools/shoot.mjs ru,en`.
 
 <br>
 

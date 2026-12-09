@@ -16,13 +16,13 @@ a New Year countdown and real fireworks at midnight — right inside the agent w
 <a href="#-installation"><img src="https://img.shields.io/badge/macOS-✓-7FD3FF?style=for-the-badge&logo=apple&logoColor=white&labelColor=0F2546" alt="macOS"></a>
 <a href="#-windows"><img src="https://img.shields.io/badge/Windows-beta-7FD3FF?style=for-the-badge&logo=windows&logoColor=white&labelColor=0F2546" alt="Windows"></a>
 <a href="#-linux"><img src="https://img.shields.io/badge/Linux-beta-7FD3FF?style=for-the-badge&logo=linux&logoColor=white&labelColor=0F2546" alt="Linux"></a>
-<a href="https://nurislam-abdimalikov.github.io/antigravity-winter/"><img src="https://img.shields.io/badge/demo-open_in_browser-FFD27A?style=for-the-badge&logo=googlechrome&logoColor=0B1522&labelColor=FFE7A8" alt="Demo"></a>
+<a href="https://nurislam-abdimalikov.github.io/antigravity-winter/?lang=en"><img src="https://img.shields.io/badge/demo-open_in_browser-FFD27A?style=for-the-badge&logo=googlechrome&logoColor=0B1522&labelColor=FFE7A8" alt="Demo"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7FD3FF?style=for-the-badge&labelColor=0F2546" alt="MIT"></a>
 <img src="https://img.shields.io/badge/Antigravity_files-untouched-8FE3C0?style=for-the-badge&labelColor=0F2546" alt="Does not modify the app">
 
 <br><br>
 
-<img src="assets/screens/hero.jpg" alt="Antigravity Winter: snow, garland, fireworks and a New Year countdown" width="100%">
+<img src="assets/screens/en/hero.jpg" alt="Antigravity Winter: snow, garland, fireworks and a New Year countdown" width="100%">
 
 <sub>Snow, garland, icicles, snowdrifts, fireworks and the countdown pill. The “Winter Night” background ships with it.</sub>
 
@@ -58,9 +58,9 @@ a New Year countdown and real fireworks at midnight — right inside the agent w
 </td>
 <td width="48%" valign="top">
 
-<img src="assets/screens/panel.jpg" alt="Settings panel" width="100%">
+<img src="assets/screens/en/panel.jpg" alt="Settings panel" width="100%">
 
-<sub align="center">Every setting lives in the panel behind the ❄ snowflake in Antigravity's title bar. The panel is in Russian for now.</sub>
+<sub align="center">Every setting lives in the panel behind the ❄ snowflake in Antigravity's title bar. The interface speaks English and Russian.</sub>
 
 </td>
 </tr>
@@ -77,6 +77,9 @@ a New Year countdown and real fireworks at midnight — right inside the agent w
 ### 🖼 Your own photos and videos as a background
 Hit **“Choose photo or video”** in the panel and the image or looping video sits behind the interface. Turn on a **slideshow** of several backgrounds with smooth transitions and a **slow Ken Burns zoom**, and tune brightness and blur. JPG, PNG, GIF, WebP, AVIF, MP4, MOV and WebM up to 300 MB are supported.
 
+### 🌍 English and Russian
+The panel, the countdown, the hints and the “Happy New Year!” finale are available in **English** and **Russian**. By default the language follows your system; switch it any time under **System → Language**.
+
 ### 🔊 Sound (optional)
 A howling blizzard or a crackling fireplace, snow crunching under your clicks, and **real fireworks sound**: the rocket's whistle, a deep delayed “boom” as if from far away, and crackling sparks. Everything is synthesized on the fly — no audio files.
 
@@ -85,15 +88,15 @@ A howling blizzard or a crackling fireplace, snow crunching under your clicks, a
 ## 🎆 Fireworks that look real
 
 <div align="center">
-<img src="assets/screens/fireworks.gif" alt="Fireworks and 2027 written in sparks" width="88%">
+<img src="assets/screens/en/fireworks.gif" alt="Fireworks and 2027 written in sparks" width="88%">
 </div>
 
 Eight kinds of shells — **peony, chrysanthemum, golden willow, palm, ring, crossette, crackle and strobe**. Rockets climb with a trail of sparks, every burst lights up the sky, sparks cool from white to orange and leave a haze behind. In the New Year finale a rocket writes **the year in sparks** across the sky.
 
 <table>
 <tr>
-<td width="50%"><img src="assets/screens/countdown.jpg" alt="The last seconds"></td>
-<td width="50%"><img src="assets/screens/newyear.jpg" alt="Happy New Year"></td>
+<td width="50%"><img src="assets/screens/en/countdown.jpg" alt="The last seconds"></td>
+<td width="50%"><img src="assets/screens/en/newyear.jpg" alt="Happy New Year"></td>
 </tr>
 <tr>
 <td align="center"><sub>The last 10 seconds — giant digits in the middle of the window</sub></td>
@@ -102,7 +105,7 @@ Eight kinds of shells — **peony, chrysanthemum, golden willow, palm, ring, cro
 </table>
 
 <div align="center">
-<img src="assets/screens/chip.jpg" alt="Countdown pill" width="70%"><br>
+<img src="assets/screens/en/chip.jpg" alt="Countdown pill" width="70%"><br>
 <sub>The title-bar pill: weather and the countdown to New Year. Click it to open the settings.</sub>
 </div>
 
@@ -111,7 +114,7 @@ Eight kinds of shells — **peony, chrysanthemum, golden willow, palm, ring, cro
 ## 🌸 Four seasons
 
 <div align="center">
-<img src="assets/screens/seasons.jpg" alt="Winter, spring, summer, autumn" width="100%"><br>
+<img src="assets/screens/en/seasons.jpg" alt="Winter, spring, summer, autumn" width="100%"><br>
 <sub>Winter with flakes · Spring with cherry blossoms · Summer with fireflies · Autumn with leaves. “Auto” picks the season from the calendar.</sub>
 </div>
 
@@ -219,6 +222,7 @@ Everything here can be changed in the panel, but you can also edit the file by h
 | `slideshow`, `slideshowSeconds`, `kenBurns` | `false`, `60`, `true` | slideshow, interval, slow zoom |
 | `sound`, `soundVolume`, `clickSound` | `"off"`, `0.35`, `false` | `off`, `wind`, `fire`; volume; snow crunch |
 | `hotkey` | `true` | the ⌥⇧W / Alt+Shift+W shortcut |
+| `language` | `"auto"` | `auto` (follows the system), `en`, `ru` |
 
 </details>
 
@@ -323,7 +327,7 @@ antigravity-winter/
 
 After installation the code lives in `~/.antigravity-winter`. Edit `winter.css` or `winter-renderer.js` there and the window updates live — no need to restart Antigravity. Even `winter-main.js` reloads itself.
 
-Browser demo: `python3 -m http.server 8765 --directory docs`, then open <http://127.0.0.1:8765>. README screenshots: `node tools/shoot.mjs`.
+Browser demo: `python3 -m http.server 8765 --directory docs`, then open <http://127.0.0.1:8765/?lang=en>. README screenshots in both languages: `node tools/shoot.mjs ru,en`.
 
 <br>
 

@@ -36,7 +36,7 @@ const SCHEMA = {
   agentReact: [true], sendVortex: [true], typingFlakes: [true], focusMode: [true],
   fog: [true], snowballs: [true],
   sound: ['off', ['off', 'wind', 'fire']], soundVolume: [0.35, 0, 1], clickSound: [false],
-  hotkey: [true],
+  hotkey: [true], language: ['auto', ['auto', 'ru', 'en']],
 };
 const DEFAULTS = Object.fromEntries(Object.entries(SCHEMA).map(([k, v]) => [k, v[0]]));
 const PRESETS = {
@@ -47,6 +47,19 @@ const PRESETS = {
   minimal: { snow: true, weather: 'light', flakes: 50, garland: false, sound: 'off', frost: false, icicles: false, piles: false,
     clickBurst: false, typingFlakes: false, fog: false, snowman: false, backgroundOpacity: 0.12 },
 };
+
+const MAIN_T = {
+  ru: { pickTitle: 'Фон для зимнего Antigravity', pickBtn: 'Поставить фоном', media: 'Фото и видео', bigTitle: 'Файл больше 300 МБ',
+    bigText: (n) => `Пропущено: ${n}. Выбери файл поменьше или сожми видео.` },
+  en: { pickTitle: 'Background for Antigravity Winter', pickBtn: 'Set as background', media: 'Photos and videos', bigTitle: 'File is larger than 300 MB',
+    bigText: (n) => `Skipped: ${n}. Pick a smaller file or compress the video.` },
+};
+function mainLang(cfg) {
+  const l = (cfg && cfg.language) || 'auto';
+  if (l === 'ru' || l === 'en') return l;
+  let loc = ''; try { loc = app.getLocale(); } catch {}
+  return /^(ru|be|uk|kk|ky|tg|uz)/i.test(loc) ? 'ru' : 'en';
+}
 
 function log(...a) {
   try { fs.appendFileSync(path.join(DIR, 'winter.log'), `${new Date().toISOString()} [main] ${a.join(' ')}\n`); } catch {}
@@ -157,7 +170,7 @@ async function refreshWeather(force) {
     if (!geo) {
       const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?count=1&language=ru&name=${encodeURIComponent(city)}`);
       const j = await r.json();
-      if (!j.results || !j.results[0]) { weather = { query: city, error: 'Город не найден', at: Date.now() }; return; }
+      if (!j.results || !j.results[0]) { weather = { query: city, error: 'not-found', at: Date.now() }; return; }
       const g = j.results[0];
       geo = { lat: g.latitude, lon: g.longitude, name: g.name };
     }
@@ -356,11 +369,12 @@ async function handleMessage(wc, msg) {
     }
     case 'pick': {
       const win = BrowserWindow.fromWebContents(wc);
+      const L = MAIN_T[mainLang(cfg)];
       const res = await dialog.showOpenDialog(win, {
-        title: 'Фон для зимнего Antigravity',
-        buttonLabel: 'Поставить фоном',
+        title: L.pickTitle,
+        buttonLabel: L.pickBtn,
         properties: ['openFile', 'multiSelections'],
-        filters: [{ name: 'Фото и видео', extensions: [...Object.keys(IMG), ...Object.keys(VID)].map((e) => e.slice(1)) }],
+        filters: [{ name: L.media, extensions: [...Object.keys(IMG), ...Object.keys(VID)].map((e) => e.slice(1)) }],
       });
       if (res.canceled || !res.filePaths.length) return;
       fs.mkdirSync(BG_DIR, { recursive: true });
@@ -373,7 +387,7 @@ async function handleMessage(wc, msg) {
         last = dest;
         log('новый фон:', path.basename(dest));
       }
-      if (tooBig.length) await dialog.showMessageBox(win, { type: 'warning', message: 'Файл больше 300 МБ', detail: `Пропущено: ${tooBig.join(', ')}. Выбери файл поменьше или сожми видео.` });
+      if (tooBig.length) await dialog.showMessageBox(win, { type: 'warning', message: L.bigTitle, detail: L.bigText(tooBig.join(', ')) });
       if (!last) return;
       cfg.background = last; slide.file = last;
       writeConfig(cfg);

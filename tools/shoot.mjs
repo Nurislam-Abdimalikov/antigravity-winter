@@ -6,13 +6,13 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = join(ROOT, 'assets', 'screens');
-const FRAMES = join(ROOT, 'tools', 'frames');
+let OUT = join(ROOT, 'assets', 'screens');
+let LANG = 'ru';
+let FRAMES = join(ROOT, 'tools', 'frames');
 const URL0 = 'http://127.0.0.1:8765/';
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = 9339;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-mkdirSync(OUT, { recursive: true });
 
 const profile = join(ROOT, 'tools', '.chrome-profile');
 const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--hide-scrollbars', '--mute-audio',
@@ -31,7 +31,7 @@ const cdp = (method, params = {}) => new Promise((res, rej) => { const n = ++id;
 const js = async (expr) => { const r = await cdp('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails).slice(0, 400)); return r.result.value; };
 async function open(w, h, scale, cfg = {}) {
   await cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: scale, mobile: false });
-  await cdp('Page.navigate', { url: URL0 + '?cfg=' + encodeURIComponent(JSON.stringify(cfg)) });
+  await cdp('Page.navigate', { url: URL0 + '?lang=' + LANG + '&cfg=' + encodeURIComponent(JSON.stringify(cfg)) });
   for (let i = 0; i < 100; i++) { await sleep(100); try { if (await js('!!window.__demoReady')) break; } catch {} }
 }
 async function shot(name, clip, quality = 90) {
@@ -45,6 +45,13 @@ const T = 'window.__agyWinter._test';
 
 await connect();
 await cdp('Page.enable'); await cdp('Runtime.enable');
+
+for (const lang of (process.argv[2] || 'ru,en').split(',')) {
+LANG = lang;
+OUT = lang === 'ru' ? join(ROOT, 'assets', 'screens') : join(ROOT, 'assets', 'screens', lang);
+FRAMES = join(ROOT, 'tools', 'frames', lang);
+mkdirSync(OUT, { recursive: true });
+console.log('— язык:', lang);
 
 // 1. Главный кадр: снег, гирлянда, сугробы, плашка и салют
 await open(1440, 900, 2);
@@ -99,5 +106,6 @@ while (Date.now() - t0 < 9500) {
 }
 console.log('  ✓ кадров для GIF:', n, 'за', ((Date.now() - t0) / 1000).toFixed(1), 'с');
 writeFileSync(join(FRAMES, 'fps.txt'), String(n / ((Date.now() - t0) / 1000)));
+}
 
 ws.close(); chrome.kill();

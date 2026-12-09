@@ -36,5 +36,6 @@
   "sound": "off",
   "soundVolume": 0.35,
   "clickSound": false,
-  "hotkey": true
+  "hotkey": true,
+  "language": "auto"
 }

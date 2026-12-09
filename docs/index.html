@@ -48,7 +48,7 @@
     <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
     <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
-    <span class="title">Новогодний лендинг</span>
+    <span class="title" data-i18n="title">Новогодний лендинг</span>
     <span class="right"><span data-testid="titlebar-more-actions">⋮</span><span>Open IDE</span>
       <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
       <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M15 4v16"/></svg></span>
@@ -58,28 +58,28 @@
     <div class="nav"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Automations</div>
     <div class="nav"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M17 14v6M14 17h6"/></svg>Plugins</div>
     <div class="cap">Conversations</div>
-    <div class="conv on"><span>Новогодний лендинг</span><span>2m</span></div>
-    <div class="conv"><span>Снежный шейдер на WebGL</span><span>1h</span></div>
-    <div class="conv"><span>Рефакторинг API заказов</span><span>3h</span></div>
-    <div class="conv"><span>Тёмная тема для дашборда</span><span>1d</span></div>
-    <div class="conv"><span>Бот для подарков коллегам</span><span>2d</span></div>
-    <div class="conv"><span>Миграция на Postgres 17</span><span>4d</span></div>
-    <div class="conv"><span>Анимация гирлянды на CSS</span><span>1w</span></div>
-    <div class="conv"><span>Тесты для корзины</span><span>2w</span></div>
+    <div class="conv on"><span data-i18n="c0">Новогодний лендинг</span><span>2m</span></div>
+    <div class="conv"><span data-i18n="c1">Снежный шейдер на WebGL</span><span>1h</span></div>
+    <div class="conv"><span data-i18n="c2">Рефакторинг API заказов</span><span>3h</span></div>
+    <div class="conv"><span data-i18n="c3">Тёмная тема для дашборда</span><span>1d</span></div>
+    <div class="conv"><span data-i18n="c4">Бот для подарков коллегам</span><span>2d</span></div>
+    <div class="conv"><span data-i18n="c5">Миграция на Postgres 17</span><span>4d</span></div>
+    <div class="conv"><span data-i18n="c6">Анимация гирлянды на CSS</span><span>1w</span></div>
+    <div class="conv"><span data-i18n="c7">Тесты для корзины</span><span>2w</span></div>
     <div class="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Settings</div>
   </aside>
   <main class="main">
     <div class="chat">
-      <div class="me">Сделай лендинг к Новому году: падающий снег, гирлянда и обратный отсчёт.</div>
+      <div class="me" data-i18n="me">Сделай лендинг к Новому году: падающий снег, гирлянда и обратный отсчёт.</div>
       <div class="bot">
-        <p>Готово! Собрал страницу из трёх блоков: <b>герой со снегом</b>, <b>отсчёт до полуночи</b> и <b>форма подписки</b>. Снег рисуется на canvas и не мешает кликам.</p>
+        <p data-i18n="bot1">Готово! Собрал страницу из трёх блоков: <b>герой со снегом</b>, <b>отсчёт до полуночи</b> и <b>форма подписки</b>. Снег рисуется на canvas и не мешает кликам.</p>
         <pre><span class="k">export function</span> <span class="f">Countdown</span>() {
   <span class="k">const</span> left = <span class="f">useTimeLeft</span>(<span class="s">'2027-01-01T00:00'</span>)
   <span class="k">return</span> &lt;<span class="f">Tiles</span> days={left.d} hours={left.h} minutes={left.m} glow=<span class="s">"gold"</span> /&gt;
 }
 
 <span class="f">snow</span>({ flakes: <span class="n">160</span>, wind: <span class="n">0.4</span>, piles: <span class="k">true</span> })</pre>
-        <p style="margin-top:12px">Открой превью и подвигай мышкой — снежинки разлетаются от курсора.</p>
+        <p style="margin-top:12px" data-i18n="bot2">Открой превью и подвигай мышкой — снежинки разлетаются от курсора.</p>
       </div>
     </div>
     <div class="composer" data-testid="agent-input-box">
@@ -88,7 +88,7 @@
     </div>
   </main>
 </div>
-<div class="demo-note">Демо в браузере · <a href="https://github.com/Nurislam-Abdimalikov/antigravity-winter">установить в Antigravity</a></div>
+<div class="demo-note" data-i18n="note">Демо в браузере · <a href="https://github.com/Nurislam-Abdimalikov/antigravity-winter">установить в Antigravity</a></div>
 
 <script>
   // В приложении команды панели уходят в главный процесс Antigravity. В демо отвечаем на них здесь же.
@@ -97,7 +97,7 @@
     background: '', backgroundOpacity: 0.32, backgroundBlur: 0, backgroundBlend: 'screen', slideshow: false, slideshowSeconds: 60, kenBurns: true,
     season: 'winter', weather: 'light', weatherCity: 'Москва', windMouse: true, dayNight: false, garland: true, garlandMode: 'twinkle', countdown: true,
     fireworks: true, snowman: true, countdownTz: 'local', fireworksSound: true, agentReact: true, sendVortex: true, typingFlakes: true,
-    focusMode: true, fog: true, snowballs: true, sound: 'off', soundVolume: 0.35, clickSound: false, hotkey: true };
+    focusMode: true, fog: true, snowballs: true, sound: 'off', soundVolume: 0.35, clickSound: false, hotkey: true, language: 'auto' };
   const PRESETS = {
     cozy: { snow: true, weather: 'light', flakes: 120, garland: true, garlandMode: 'twinkle', sound: 'fire', soundVolume: 0.3, backgroundOpacity: 0.3, backgroundBlur: 0, frost: true, icicles: true, piles: true, fog: true, focusMode: true },
     blizzard: { snow: true, weather: 'blizzard', flakes: 380, garland: false, sound: 'wind', soundVolume: 0.4, backgroundBlur: 4, frost: true, icicles: true, piles: true, fog: true },
@@ -105,8 +105,34 @@
   };
   const params = new URLSearchParams(location.search);
   const cfg = Object.assign({}, DEFAULTS, JSON.parse(params.get('cfg') || '{}'));
+  if (params.get('lang') === 'en' || params.get('lang') === 'ru') cfg.language = params.get('lang');
+  const demoLang = () => (cfg.language === 'ru' || cfg.language === 'en' ? cfg.language : /^(ru|be|uk|kk|ky|tg|uz)/i.test(navigator.language || '') ? 'ru' : 'en');
+  const DEMO = {
+    ru: { title: 'Новогодний лендинг', c0: 'Новогодний лендинг', c1: 'Снежный шейдер на WebGL', c2: 'Рефакторинг API заказов', c3: 'Тёмная тема для дашборда',
+      c4: 'Бот для подарков коллегам', c5: 'Миграция на Postgres 17', c6: 'Анимация гирлянды на CSS', c7: 'Тесты для корзины',
+      me: 'Сделай лендинг к Новому году: падающий снег, гирлянда и обратный отсчёт.',
+      bot1: 'Готово! Собрал страницу из трёх блоков: <b>герой со снегом</b>, <b>отсчёт до полуночи</b> и <b>форма подписки</b>. Снег рисуется на canvas и не мешает кликам.',
+      bot2: 'Открой превью и подвигай мышкой — снежинки разлетаются от курсора.',
+      note: 'Демо в браузере · <a href="https://github.com/Nurislam-Abdimalikov/antigravity-winter">установить в Antigravity</a>',
+      city: 'Москва', na: 'В демо это недоступно — работает в приложении', doc: 'Antigravity Winter — демо' },
+    en: { title: 'New Year landing page', c0: 'New Year landing page', c1: 'Snow shader in WebGL', c2: 'Refactor the orders API', c3: 'Dark theme for the dashboard',
+      c4: 'Gift bot for teammates', c5: 'Migrate to Postgres 17', c6: 'CSS garland animation', c7: 'Cart tests',
+      me: 'Build a New Year landing page: falling snow, a garland and a countdown.',
+      bot1: 'Done! The page has three blocks: <b>a snowy hero</b>, <b>a countdown to midnight</b> and <b>a signup form</b>. The snow is drawn on a canvas and never blocks clicks.',
+      bot2: 'Open the preview and move your mouse — the snowflakes scatter away from the cursor.',
+      note: 'Browser demo · <a href="https://github.com/Nurislam-Abdimalikov/antigravity-winter">install in Antigravity</a>',
+      city: 'Oslo', na: 'Not available in the demo — works in the app', doc: 'Antigravity Winter — demo' },
+  };
+  function applyDemoLang() {
+    const L = DEMO[demoLang()];
+    document.documentElement.lang = demoLang();
+    document.title = L.doc;
+    document.querySelectorAll('[data-i18n]').forEach((n) => { n.innerHTML = L[n.dataset.i18n]; });
+    weather.geo.name = L.city; cfg.weatherCity = L.city;
+  }
   const items = [];
   const weather = { temp: -7, code: 73, wind: 9, isDay: false, geo: { name: 'Москва' } };
+  applyDemoLang();
   const state = () => ({ cfg, items, selected: cfg.background === 'none' ? 'none' : (items.find((i) => i.key === current) || {}).name || 'none', weather, autostart: false });
   let current = null;
   const push = () => window.__agyWinter && window.__agyWinter.ui.update(state());
@@ -127,13 +153,13 @@
     const msg = JSON.parse(m.slice(TAG.length)), api = window.__agyWinter;
     switch (msg.type) {
       case 'hello': push(); break;
-      case 'set': cfg[msg.key] = msg.value; push(); break;
+      case 'set': cfg[msg.key] = msg.value; if (msg.key === 'language') applyDemoLang(); push(); break;
       case 'preset': Object.assign(cfg, PRESETS[msg.name]); push(); api.init(cfg); break;
       case 'select': if (msg.name === 'none') { cfg.background = 'none'; current = null; api.clearMedia(); } else { const it = items.find((i) => i.name === msg.name); if (it) { cfg.background = ''; current = it.key; api.useMedia(it.key); } } push(); break;
       case 'pick': { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,video/*';
         inp.onchange = () => { const f = inp.files[0]; if (f) addMedia(f.name, f, f.type.startsWith('video/') ? 'video' : 'image'); }; inp.click(); break; }
       case 'remove': { const i = items.findIndex((x) => x.name === msg.name); if (i >= 0) items.splice(i, 1); push(); break; }
-      default: toast('В демо это недоступно — работает в приложении');
+      default: toast(DEMO[demoLang()].na);
     }
   };
 </script>
