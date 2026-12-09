@@ -12,6 +12,8 @@
   const rnd = (a, b) => a + Math.random() * (b - a);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const send = (msg) => console.debug(TAG + JSON.stringify(msg));
+  const IS_MAC = /Mac/i.test(navigator.platform || navigator.userAgent);
+  const KEY = IS_MAC ? '⌥⇧W' : 'Alt+Shift+W', ALT = IS_MAC ? '⌥' : 'Alt';
 
   const S = {
     cfg: {}, w: 0, h: 0, dpr: 1, t: 0, raf: 0, listeners: [], timers: [],
@@ -850,6 +852,10 @@
     if (S.rehearsal && left <= 0) S.rehearsal = null;
     prevLeft = left;
     UI.chip.hidden = !on || (!hasWx && !cd);
+    // снежинку ставим сразу за кнопкой поиска: на Windows и Linux кнопки слева расположены иначе, чем на Mac
+    const srch = document.querySelector('[data-testid="sidebar-search-button"]');
+    const sr = srch && srch.getBoundingClientRect();
+    if (sr && sr.width && sr.top < 60) { UI.btn.style.left = Math.round(sr.right + 6) + 'px'; UI.btn.style.top = Math.round(sr.top + (sr.height - 28) / 2) + 'px'; }
     // ставим плашку слева от кнопки «⋮», чтобы не закрывать название чата
     const more = document.querySelector('[data-testid="titlebar-more-actions"]');
     const r = more && more.getBoundingClientRect();
@@ -903,7 +909,7 @@
       if (C('hotkey', true) && e.altKey && e.shiftKey && !e.metaKey && !e.ctrlKey && e.code === 'KeyW') {
         e.preventDefault(); e.stopPropagation();
         const v = C('enabled', true) === false;
-        change('enabled', v); toast(v ? 'Зимний режим включён' : 'Зимний режим выключен · ⌥⇧W — вернуть');
+        change('enabled', v); toast(v ? 'Зимний режим включён' : 'Зимний режим выключен · ' + KEY + ' — вернуть');
         return;
       }
       const t = e.target;
@@ -1020,7 +1026,7 @@
   }
 
   function buildUI() {
-    const btn = el('button', { class: 'agw-btn', type: 'button', title: 'Зимние настройки (⌥⇧W — вкл/выкл)', 'aria-label': 'Зимние настройки', onclick: () => setOpen(!UI.open) }, [flakeIcon(16)]);
+    const btn = el('button', { class: 'agw-btn', type: 'button', title: 'Зимние настройки (' + KEY + ' — вкл/выкл)', 'aria-label': 'Зимние настройки', onclick: () => setOpen(!UI.open) }, [flakeIcon(16)]);
     const chipWxIcon = el('span', { class: 'agw-wi' }), chipTemp = el('b', { class: 'agw-temp' }), chipCity = el('span', { class: 'agw-cityn' });
     const chipWx = el('span', { class: 'agw-chip-wx' }, [chipWxIcon, chipTemp, chipCity]);
     const chipSep = el('span', { class: 'agw-chip-sep' });
@@ -1111,8 +1117,8 @@
           toggle('sendVortex', 'Вихрь при отправке'), toggle('typingFlakes', 'Снег при печати'), toggle('focusMode', 'Не мешать при печати', true, 'Пока печатаешь, эффекты приглушаются')]),
       ]),
       section('play', 'Интерактив', I.hand, [
-        el('div', { class: 'agw-grid' }, [toggle('mouse', 'Реакция на мышку'), toggle('clickBurst', 'Взрыв по клику'), toggle('snowballs', 'Снежки', true, 'Двойной клик — бросить снежок'), toggle('fog', 'Запотевшее стекло', true, 'Зажми ⌥ и води мышкой')]),
-        el('div', { class: 'agw-note', text: 'Двойной клик — снежок. ⌥ + мышь — рисовать по запотевшему стеклу. Клик по снеговику — разбить.' }),
+        el('div', { class: 'agw-grid' }, [toggle('mouse', 'Реакция на мышку'), toggle('clickBurst', 'Взрыв по клику'), toggle('snowballs', 'Снежки', true, 'Двойной клик — бросить снежок'), toggle('fog', 'Запотевшее стекло', true, 'Зажми ' + ALT + ' и води мышкой')]),
+        el('div', { class: 'agw-note', text: 'Двойной клик — снежок. ' + ALT + ' + мышь — рисовать по запотевшему стеклу. Клик по снеговику — разбить.' }),
       ]),
       section('fx', 'Эффекты', I.flake, [
         el('div', { class: 'agw-grid' }, [toggle('snow', 'Снег'), toggle('piles', 'Сугробы'), toggle('frost', 'Иней'), toggle('icicles', 'Сосульки'), toggle('theme', 'Тема Frost')]),
@@ -1123,10 +1129,10 @@
         el('div', { class: 'agw-grid' }, [toggle('clickSound', 'Хруст снега', false)]),
       ]),
       section('sys', 'Система', I.gear, [
-        el('div', { class: 'agw-grid' }, [toggle('hotkey', 'Клавиша ⌥⇧W', true, 'Option+Shift+W — быстро выключить или включить зиму'),
-          el('label', { class: 'agw-toggle', title: 'Открывать Antigravity Winter при входе в Mac' }, [el('span', { text: 'Автозапуск' }), autostart])]),
+        el('div', { class: 'agw-grid' }, [toggle('hotkey', 'Клавиша ' + KEY, true, KEY + ' — быстро выключить или включить зиму'),
+          el('label', { class: 'agw-toggle', title: 'Открывать Antigravity Winter при входе в систему' }, [el('span', { text: 'Автозапуск' }), autostart])]),
       ]),
-      el('div', { class: 'agw-foot', text: 'Изменения сохраняются сами · ⌥⇧W — вкл/выкл' }),
+      el('div', { class: 'agw-foot', text: 'Изменения сохраняются сами · ' + KEY + ' — вкл/выкл' }),
     ]);
     panel.hidden = true;
     const wrap = el('div', { id: 'agy-winter-ui' }, [btn, chip, panel, toastEl]);

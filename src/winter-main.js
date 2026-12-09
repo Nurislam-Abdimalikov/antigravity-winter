@@ -11,8 +11,11 @@ const DIR = path.join(os.homedir(), '.antigravity-winter');
 const BG_DIR = path.join(DIR, 'background');
 const CFG = path.join(DIR, 'config.json');
 const WEATHER_FILE = path.join(DIR, 'weather.json');
+const PLATFORM = process.platform;
 const LAUNCH_AGENT = path.join(os.homedir(), 'Library', 'LaunchAgents', 'local.antigravity-winter.plist');
 const LAUNCHER_APP = path.join(os.homedir(), 'Applications', 'Antigravity Winter.app');
+const WIN_STARTUP = path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup', 'Antigravity Winter.vbs');
+const LINUX_AUTOSTART = path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'autostart', 'antigravity-winter.desktop');
 const TAG = '❄agw:';
 const IMG = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.webp': 'image/webp', '.avif': 'image/avif', '.bmp': 'image/bmp' };
 const VID = { '.mp4': 'video/mp4', '.m4v': 'video/mp4', '.mov': 'video/mp4', '.webm': 'video/webm' };
@@ -172,11 +175,27 @@ function startWeatherTimer() {
 }
 
 // ---------- автозапуск ----------
-const autostartOn = () => fs.existsSync(LAUNCH_AGENT);
+const autostartFile = () => (PLATFORM === 'win32' ? WIN_STARTUP : PLATFORM === 'linux' ? LINUX_AUTOSTART : LAUNCH_AGENT);
+const autostartOn = () => fs.existsSync(autostartFile());
 function setAutostart(on) {
-  if (!on) { try { fs.unlinkSync(LAUNCH_AGENT); } catch {} log('автозапуск выключен'); return; }
-  fs.mkdirSync(path.dirname(LAUNCH_AGENT), { recursive: true });
-  fs.writeFileSync(LAUNCH_AGENT, `<?xml version="1.0" encoding="UTF-8"?>
+  const file = autostartFile();
+  if (!on) { try { fs.unlinkSync(file); } catch {} log('автозапуск выключен'); return; }
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  if (PLATFORM === 'win32') {
+    // тот же скрытый запуск, что и у ярлыка; UTF-16 — чтобы путь с кириллицей не сломался
+    const vbs = fs.readFileSync(path.join(DIR, 'launcher.vbs'));
+    fs.writeFileSync(file, vbs);
+  } else if (PLATFORM === 'linux') {
+    fs.writeFileSync(file, `[Desktop Entry]
+Type=Application
+Name=Antigravity Winter
+Comment=Antigravity с зимним режимом
+Exec=bash "${path.join(DIR, 'launch.sh')}" start
+Icon=antigravity
+X-GNOME-Autostart-enabled=true
+`);
+  } else {
+    fs.writeFileSync(file, `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
@@ -187,7 +206,8 @@ function setAutostart(on) {
 </dict>
 </plist>
 `);
-  log('автозапуск включён');
+  }
+  log('автозапуск включён:', file);
 }
 
 // ---------- миниатюры для панели ----------

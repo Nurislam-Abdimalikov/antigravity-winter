@@ -10,7 +10,10 @@
 
 <br>
 
-<a href="#-установка"><img src="https://img.shields.io/badge/macOS-установка_в_1_команду-0B1522?style=for-the-badge&logo=apple&logoColor=white&labelColor=0F2546" alt="macOS"></a>
+<a href="https://github.com/Nurislam-Abdimalikov/antigravity-winter/releases/latest"><img src="https://img.shields.io/github/v/release/Nurislam-Abdimalikov/antigravity-winter?style=for-the-badge&label=релиз&color=FFD27A&labelColor=0F2546" alt="Релиз"></a>
+<a href="#-установка"><img src="https://img.shields.io/badge/macOS-✓-7FD3FF?style=for-the-badge&logo=apple&logoColor=white&labelColor=0F2546" alt="macOS"></a>
+<a href="#-windows"><img src="https://img.shields.io/badge/Windows-beta-7FD3FF?style=for-the-badge&logo=windows&logoColor=white&labelColor=0F2546" alt="Windows"></a>
+<a href="#-linux"><img src="https://img.shields.io/badge/Linux-beta-7FD3FF?style=for-the-badge&logo=linux&logoColor=white&labelColor=0F2546" alt="Linux"></a>
 <a href="https://nurislam-abdimalikov.github.io/antigravity-winter/"><img src="https://img.shields.io/badge/демо-открыть_в_браузере-FFD27A?style=for-the-badge&logo=googlechrome&logoColor=0B1522&labelColor=FFE7A8" alt="Демо"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/лицензия-MIT-7FD3FF?style=for-the-badge&labelColor=0F2546" alt="MIT"></a>
 <img src="https://img.shields.io/badge/файлы_Antigravity-не_меняются-8FE3C0?style=for-the-badge&labelColor=0F2546" alt="Не меняет файлы приложения">
@@ -36,7 +39,7 @@
 - **клик** — снежный взрыв, **двойной клик** — снежок разбивается о стекло
 - **сугробы** копятся внизу окна, их можно смахнуть мышкой
 - из сугробов сами **лепятся снеговики** (клик — разбить)
-- **⌥ + мышь** — рисуешь пальцем по запотевшему стеклу
+- **⌥ / Alt + мышь** — рисуешь пальцем по запотевшему стеклу
 
 ### 🎄 Праздник
 - **гирлянда** по верху окна: мерцает, бежит или горит ровно
@@ -114,24 +117,55 @@
 
 ## 🚀 Установка
 
-> **Нужно:** macOS и приложение **[Antigravity](https://antigravity.google)** (агент, `/Applications/Antigravity.app`).
-> Antigravity IDE — это другое приложение, туда зимний режим не ставится.
+Нужно приложение **[Antigravity](https://antigravity.google)** — это агент. Antigravity IDE — отдельное приложение, туда зимний режим не ставится.
 
-**Одной командой:**
+| Система | Статус | Установка |
+|:--|:--|:--|
+| 🍎 **macOS** | ✅ проверено | одна команда в Терминале |
+| 🪟 **Windows 10 / 11** | 🧪 бета | одна команда в PowerShell |
+| 🐧 **Linux** | 🧪 бета | одна команда в терминале |
+
+<sub>«Бета» значит, что код написан под эту систему, но ещё не проверен на живой машине. Если что-то не так — [открой issue](https://github.com/Nurislam-Abdimalikov/antigravity-winter/issues), поправлю.</sub>
+
+### 🍎 macOS
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Nurislam-Abdimalikov/antigravity-winter/main/install.sh | bash
 ```
 
-**Или из репозитория:**
+В `~/Applications` появится **Antigravity Winter** — открывай Antigravity через него (удобно перетащить в Dock вместо обычного значка). Если Antigravity уже открыт, ярлык предложит перезапустить его со снегом.
+
+### 🪟 Windows
+
+Открой **PowerShell** (не от администратора) и вставь:
+
+```powershell
+$f="$env:TEMP\aw-install.ps1"; irm https://raw.githubusercontent.com/Nurislam-Abdimalikov/antigravity-winter/main/install.ps1 -OutFile $f; powershell -ExecutionPolicy Bypass -File $f
+```
+
+Появятся ярлыки **Antigravity Winter** в меню «Пуск» и на рабочем столе — их можно закрепить на панели задач. Установщик ищет Antigravity в `%LOCALAPPDATA%\Programs\Antigravity`. Если он у тебя в другом месте, сначала выполни `$env:ANTIGRAVITY_EXE="C:\путь\к\Antigravity.exe"`.
+
+### 🐧 Linux
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Nurislam-Abdimalikov/antigravity-winter/main/install.sh | bash
+```
+
+В меню приложений появится **Antigravity Winter**. Установщик ищет Antigravity в `~/.local/share/antigravity`, `/opt` и `/usr/share`. Если не нашёл — подскажи путь: `ANTIGRAVITY_BIN=/путь/к/antigravity bash install.sh`.
+
+<details>
+<summary><b>Установка из репозитория (любая система)</b></summary>
+
+<br>
 
 ```bash
 git clone https://github.com/Nurislam-Abdimalikov/antigravity-winter.git
 cd antigravity-winter
-bash install.sh --open
+bash install.sh --open                                     # macOS и Linux
+powershell -ExecutionPolicy Bypass -File install.ps1 -Open # Windows
 ```
 
-Готово. В `~/Applications` появится **Antigravity Winter** — открывай Antigravity через него (удобно перетащить в Dock вместо обычного значка). Если Antigravity уже был открыт, ярлык предложит перезапустить его со снегом.
+</details>
 
 Обновление — та же команда: твои настройки и фоны сохранятся.
 
@@ -142,10 +176,10 @@ bash install.sh --open
 | | |
 |---|---|
 | **❄ снежинка** в верхней панели | открыть настройки (или клик по плашке с отсчётом) |
-| **⌥ ⇧ W** | быстро выключить или включить весь зимний режим |
+| **⌥ ⇧ W** (Mac) · **Alt + Shift + W** (Windows, Linux) | быстро выключить или включить весь зимний режим |
 | **клик** | снежный взрыв |
 | **двойной клик** | бросить снежок |
-| **⌥ + движение мышью** | рисовать по запотевшему стеклу |
+| **⌥ / Alt + движение мышью** | рисовать по запотевшему стеклу |
 | **клик по снеговику** | разбить его |
 | **провести мышью по низу окна** | смахнуть сугроб |
 | **Esc** | закрыть панель |
@@ -182,7 +216,7 @@ bash install.sh --open
 | `backgroundOpacity`, `backgroundBlur` | `0.22`, `0` | яркость и размытие фона |
 | `slideshow`, `slideshowSeconds`, `kenBurns` | `false`, `60`, `true` | слайд-шоу, интервал, плавный наезд |
 | `sound`, `soundVolume`, `clickSound` | `"off"`, `0.35`, `false` | `off`, `wind`, `fire`; громкость; хруст снега |
-| `hotkey` | `true` | клавиша ⌥⇧W |
+| `hotkey` | `true` | клавиша ⌥⇧W / Alt+Shift+W |
 
 </details>
 
@@ -190,11 +224,11 @@ bash install.sh --open
 
 ## 🧩 Как это работает
 
-Antigravity — это Electron-приложение. Его файлы **не меняются**: подпись Google, обновления и разрешения macOS остаются как есть.
+Antigravity — это Electron-приложение. Его файлы **не меняются**: подпись Google, обновления и системные разрешения остаются как есть. Один и тот же код работает на macOS, Windows и Linux — отличается только запуск.
 
 ```mermaid
 flowchart LR
-  A["Antigravity Winter.app<br/>(ярлык)"] -->|"запуск с отладочным портом<br/>на случайном порту 127.0.0.1"| B["Antigravity"]
+  A["ярлык Antigravity Winter<br/>launch.sh · launch.ps1"] -->|"запуск с отладочным портом<br/>на случайном порту 127.0.0.1"| B["Antigravity"]
   A --> C["attach.js"]
   C -->|"подключает winter-main.js<br/>и сразу закрывает порт"| B
   B --> D["winter-main.js<br/>главный процесс"]
@@ -213,8 +247,13 @@ flowchart LR
 ## 🗑 Удаление
 
 ```bash
-bash uninstall.sh          # убрать ярлык, автозапуск и код (фоны и настройки остаются)
+bash uninstall.sh          # macOS и Linux: убрать ярлык, автозапуск и код (фоны и настройки остаются)
 bash uninstall.sh --purge  # убрать всё, включая фоны и настройки
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File uninstall.ps1          # Windows
+powershell -ExecutionPolicy Bypass -File uninstall.ps1 -Purge   # убрать всё
 ```
 
 Потом просто перезапусти Antigravity. Восстанавливать ничего не нужно — приложение не менялось.
@@ -238,7 +277,13 @@ bash uninstall.sh --purge  # убрать всё, включая фоны и н�
 <details>
 <summary><b>Работает в Antigravity IDE?</b></summary>
 <br>
-Нет. Antigravity IDE — отдельное приложение на основе VS Code, у него другое устройство. Зимний режим сделан для <code>Antigravity.app</code>.
+Нет. Antigravity IDE — отдельное приложение на основе VS Code, у него другое устройство. Зимний режим сделан для приложения-агента Antigravity.
+</details>
+
+<details>
+<summary><b>На Windows или Linux не появился снег</b></summary>
+<br>
+Загляни в журнал <code>~/.antigravity-winter/winter.log</code> (на Windows — <code>%USERPROFILE%\.antigravity-winter\winter.log</code>) и приложи его к <a href="https://github.com/Nurislam-Abdimalikov/antigravity-winter/issues">issue</a>. Чаще всего дело в том, что Antigravity стоит в необычном месте — тогда укажи путь через <code>ANTIGRAVITY_EXE</code> (Windows) или <code>ANTIGRAVITY_BIN</code> (Linux).
 </details>
 
 <details>
@@ -250,7 +295,7 @@ bash uninstall.sh --purge  # убрать всё, включая фоны и н�
 <details>
 <summary><b>Снег мешает работать</b></summary>
 <br>
-Включи «Не мешать при печати» (по умолчанию включено), выбери пресет «Минимум» или нажми <b>⌥⇧W</b>, чтобы выключить всё одним нажатием.
+Включи «Не мешать при печати» (по умолчанию включено), выбери пресет «Минимум» или нажми <b>⌥⇧W</b> / <b>Alt+Shift+W</b>, чтобы выключить всё одним нажатием.
 </details>
 
 <br>
@@ -264,11 +309,13 @@ antigravity-winter/
 │   ├── winter-renderer.js    всё, что видно: снег, салют, гирлянда, сезоны, звук, панель
 │   ├── winter.css            тема Frost и стили панели
 │   ├── attach.js             подключение к Antigravity при запуске
-│   ├── launch.sh             запуск и перезапуск
-│   └── launcher.applescript  ярлык «Antigravity Winter»
+│   ├── launch.sh             запуск и перезапуск: macOS и Linux
+│   ├── launch.ps1            запуск и перезапуск: Windows
+│   └── launcher.applescript  ярлык «Antigravity Winter» для macOS
 ├── docs/                     онлайн-демо (GitHub Pages)
 ├── tools/                    съёмка скриншотов и GIF для README
-├── install.sh · uninstall.sh
+├── install.sh · uninstall.sh       macOS и Linux
+├── install.ps1 · uninstall.ps1     Windows
 └── config.default.json
 ```
 
