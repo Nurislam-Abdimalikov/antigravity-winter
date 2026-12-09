@@ -3,3 +3,5 @@ node_modules/
 tools/.chrome-profile/
 tools/frames/
 *.log
+tools/promo/out/
+tools/promo/.chrome/

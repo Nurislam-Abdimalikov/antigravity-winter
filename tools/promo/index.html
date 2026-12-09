@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru" class="dark" style="color-scheme: dark; --background:#141617; --foreground:#c9c9c9; --primary:#e78a4e; --secondary:rgb(255 255 255 / .075); --muted:rgb(255 255 255 / .042); --muted-foreground:#8a8f94; --border:rgb(255 255 255 / .07); --card:#1b1d1e; --sidebar:#17191a; --content:#141617;">
+<head>
+<meta charset="utf-8">
+<title>Antigravity Winter — промо</title>
+<link rel="stylesheet" href="/src/winter.css">
+<style>
+  /* Рекламный ролик 9:16. Вьюпорт 540×960 при масштабе 2 → кадр 1080×1920. */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0c0d; }
+  body { color: var(--foreground); font: 13px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
+  .cam { position: absolute; inset: 0; transform-origin: 50% 45%; will-change: transform, filter; }
+  .win { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--background); }
+  .bar { height: 42px; flex: none; display: flex; align-items: center; gap: 2px; padding: 0 10px; color: var(--muted-foreground); }
+  .lights { display: flex; gap: 7px; margin-right: 18px; } .lights i { width: 11px; height: 11px; border-radius: 50%; background: #3a3d40; display: block; }
+  .bar svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin: 0 5px; }
+  .bar .right { margin-left: auto; padding-right: 4px; font-size: 17px; }
+  .main { position: relative; flex: 1; margin: 0 10px 10px; border-radius: 14px; background: var(--content); border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; }
+  .head { padding: 14px 18px 4px; font-size: 13.5px; color: var(--foreground); font-weight: 600; }
+  .chat { flex: 1; overflow: hidden; padding: 12px 18px 0; display: flex; flex-direction: column; gap: 14px; }
+  .me { align-self: flex-end; max-width: 82%; background: var(--secondary); border: 1px solid var(--border); padding: 10px 13px; border-radius: 13px; }
+  .bot p { margin: 0 0 9px; } .bot b { color: #fff; }
+  pre { margin: 4px 0 0; padding: 12px 13px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); font: 11px/1.6 ui-monospace, "SF Mono", Menlo, monospace; color: #d7dde3; white-space: pre; overflow: hidden; }
+  .k { color: #8EC5FF; } .s { color: #A8EBD9; } .f { color: #C7B8FF; } .n { color: #FFC9A0; }
+  .think { display: flex; align-items: center; gap: 8px; color: var(--muted-foreground); opacity: 0; transition: opacity .3s; }
+  .think i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: dot 1s ease-in-out infinite; }
+  .think i:nth-child(2) { animation-delay: .15s; } .think i:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+  .composer { margin: 10px 12px 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); padding: 9px 11px; }
+  .composer [contenteditable] { min-height: 24px; outline: none; color: var(--foreground); padding: 3px 5px; }
+  .composer [contenteditable]:empty::before { content: attr(data-ph); color: var(--muted-foreground); }
+  .tools { display: flex; align-items: center; gap: 12px; color: var(--muted-foreground); font-size: 12px; padding: 5px 3px 0; }
+  .tools .send { margin-left: auto; width: 26px; height: 26px; border-radius: 50%; background: #e7e7e7; }
+
+  /* ---- поверх всего: субтитры, курсор, переходы, заставка ---- */
+  #fx { position: fixed; inset: 0; z-index: 2147483640; pointer-events: none; font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+  .cap { position: absolute; left: 34px; right: 70px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 9px; text-align: center;
+    font-weight: 900; font-size: 37px; line-height: 1.08; letter-spacing: -.01em; color: #fff; text-transform: uppercase;
+    text-shadow: 0 3px 0 rgba(0, 0, 0, .55), 0 0 22px rgba(0, 0, 0, .65); -webkit-text-stroke: 1.6px rgba(0, 0, 0, .55); paint-order: stroke fill; }
+  .cap .w { display: inline-block; opacity: 0; transform: translateY(14px) scale(.7); }
+  .cap .w.gold { color: #FFD25E; }
+  .cap .w.ice { color: #8FDCFF; }
+  .slam { position: absolute; left: 0; right: 0; top: 33%; text-align: center; font-weight: 900; font-size: 120px; letter-spacing: -.03em; color: #fff;
+    text-shadow: 0 6px 0 #B3121E, 0 0 40px rgba(255, 40, 60, .55); opacity: 0; }
+  .digit { position: absolute; left: 0; right: 0; top: 30%; text-align: center; font-weight: 900; font-size: 230px; line-height: 1; color: #fff; opacity: 0;
+    text-shadow: 0 0 30px rgba(255, 230, 170, .9), 0 0 90px rgba(255, 190, 90, .6), 0 0 160px rgba(127, 211, 255, .4); }
+  #agy-winter .agw-big.num { visibility: hidden !important; }
+  .teaser { position: absolute; top: 118px; left: 50%; translate: -50% 0; padding: 9px 16px; border-radius: 99px; font-weight: 800; font-size: 17px; color: #1a1205;
+    background: linear-gradient(90deg, #FFE7A8, #FFC85A); box-shadow: 0 6px 24px rgba(255, 190, 80, .45); opacity: 0; white-space: nowrap; }
+  .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  .vignette { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 45%, transparent 55%, rgba(0, 0, 0, .55)); }
+  .cursor { position: absolute; left: 0; top: 0; width: 28px; height: 28px; opacity: 0; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .55)); }
+  .ripple { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .9); opacity: 0; }
+  .end { position: absolute; inset: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 60px 64px 210px 40px; text-align: center;
+    background: radial-gradient(90% 60% at 50% 42%, rgba(10, 22, 44, .55), rgba(3, 7, 16, .9)); }
+  .logo { width: 118px; height: 118px; border-radius: 32px; display: grid; place-items: center; color: #E8F7FF;
+    background: linear-gradient(145deg, rgba(127, 211, 255, .45), rgba(140, 130, 255, .3)); box-shadow: inset 0 0 0 2px rgba(220, 240, 255, .35), 0 0 60px rgba(127, 211, 255, .45); }
+  .logo svg { width: 74px; height: 74px; }
+  .name { font-weight: 900; font-size: 52px; line-height: 1; letter-spacing: -.02em; background: linear-gradient(180deg, #FFF8E6 10%, #FFD27A 60%, #F2A93B);
+    -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px rgba(255, 190, 90, .5)); }
+  .sub { font-weight: 700; font-size: 20px; color: #CFE3F5; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .pill { padding: 7px 13px; border-radius: 99px; font-weight: 700; font-size: 15px; color: #DDEBF7; background: rgba(127, 211, 255, .14); box-shadow: inset 0 0 0 1px rgba(127, 211, 255, .3); }
+  .cmd { font: 600 13.5px ui-monospace, "SF Mono", Menlo, monospace; color: #A8EBD9; background: rgba(0, 0, 0, .55); padding: 10px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(168, 235, 217, .25); }
+  .cta { margin-top: 10px; font-weight: 900; font-size: 34px; color: #fff; text-transform: uppercase; letter-spacing: .01em; text-shadow: 0 0 24px rgba(127, 211, 255, .7); }
+  .arrow { font-size: 46px; line-height: 1; color: #FFD25E; }
+  .bar2 { position: absolute; left: 0; top: 0; height: 5px; background: linear-gradient(90deg, #7FD3FF, #FFD25E); box-shadow: 0 0 12px rgba(255, 210, 94, .7); }
+</style>
+</head>
+<body>
+<div class="cam" id="cam">
+  <div class="win">
+    <div class="bar">
+      <span class="lights"><i></i><i></i><i></i></span>
+      <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M10 5v14"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+      <svg viewBox="0 0 24 24" data-testid="sidebar-search-button"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+      <span class="right" data-testid="titlebar-more-actions">⋮</span>
+    </div>
+    <div class="main">
+      <div class="head">Новогодний лендинг</div>
+      <div class="chat">
+        <div class="me">Сделай лендинг к Новому году: снег, гирлянда и обратный отсчёт.</div>
+        <div class="bot">
+          <p>Готово! Собрал страницу из трёх блоков: <b>герой со снегом</b>, <b>отсчёт до полуночи</b> и <b>форма подписки</b>.</p>
+          <pre><span class="k">export function</span> <span class="f">Countdown</span>() {
+  <span class="k">const</span> left = <span class="f">useTimeLeft</span>(<span class="s">'2027-01-01'</span>)
+  <span class="k">return</span> &lt;<span class="f">Tiles</span> {...left} glow=<span class="s">"gold"</span> /&gt;
+}
+
+<span class="f">snow</span>({ flakes: <span class="n">160</span>, piles: <span class="k">true</span> })</pre>
+          <p style="margin-top:10px">Открой превью и подвигай мышкой.</p>
+        </div>
+        <div class="me">Добавь салют в полночь 🎆</div>
+        <div class="think" id="think"><i></i><i></i><i></i><span>Агент думает…</span></div>
+      </div>
+      <div class="composer" data-testid="agent-input-box">
+        <div contenteditable="true" role="combobox" aria-label="Message input" data-ph="Ask anything, @ to mention…"></div>
+        <div class="tools"><span>＋</span><span>Agent · High</span><span class="send"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="fx">
+  <div class="vignette"></div>
+  <div class="bar2" id="progress"></div>
+  <div class="teaser" id="teaser">🎆 в конце — салют</div>
+  <div class="slam" id="slam">СТОП</div>
+  <div class="digit" id="digit"></div>
+  <div class="cap" id="cap" style="top: 62%"></div>
+  <svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 9-6.6 1.6L16 20l-2.8 1.3-3.6-7.6L4 18z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+  <div class="ripple" id="ripple"></div>
+  <div class="end" id="end">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4.2 10.6l1-3.3-3.3-.9M19.8 13.4l-1 3.3 3.3.9M19.8 10.6l-1-3.3 3.3-.9M4.2 13.4l1 3.3-3.3.9"/></svg></div>
+    <div class="name">Antigravity<br>Winter</div>
+    <div class="sub">зимний режим для Google Antigravity</div>
+    <div class="pills"><span class="pill">бесплатно</span><span class="pill">macOS</span><span class="pill">Windows</span><span class="pill">Linux</span></div>
+    <div class="cmd">curl -fsSL …/install.sh | bash</div>
+    <div class="cta">ссылка в профиле</div>
+    <div class="arrow">↓</div>
+  </div>
+  <div class="flash" id="flash"></div>
+</div>
+
+<script src="/src/winter-renderer.js"></script>
+<script src="timeline.js"></script>
+</body>
+</html>
