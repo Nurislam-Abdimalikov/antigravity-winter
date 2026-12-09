@@ -5,3 +5,4 @@ tools/frames/
 *.log
 tools/promo/out/
 tools/promo/.chrome/
+tools/promo/out2/

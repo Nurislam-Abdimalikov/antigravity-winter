@@ -10,7 +10,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const OUT = join(HERE, 'out');
+const OUT = join(HERE, process.env.OUTDIR || 'out');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = 9341;
 const [mode = 'stills', segFile, arg3] = process.argv.slice(2);
@@ -20,6 +20,7 @@ mkdirSync(OUT, { recursive: true });
 
 const CLOCK = `(() => {
   let now = 0; const base = Date.now(); const RealDate = Date;
+  window.__realTimeout = window.setTimeout.bind(window);
   const rafs = new Map(); let rid = 0; const timers = new Map(); let tid = 0;
   performance.now = () => now;
   Date.now = () => base + now;
@@ -39,6 +40,7 @@ const CLOCK = `(() => {
       try { t.cb(); } catch (e) { console.error(e); }
     }
     now = target;
+    for (const f of document.querySelectorAll('iframe')) { try { if (f.contentWindow && f.contentWindow.__tick) f.contentWindow.__tick(dt); } catch (e) {} }
     const cbs = [...rafs.values()]; rafs.clear();
     for (const cb of cbs) { try { cb(now); } catch (e) { console.error(e); } }
     for (const a of document.getAnimations()) { if (a.__vt0 === undefined) a.__vt0 = now; a.pause(); a.currentTime = now - a.__vt0; }
@@ -62,8 +64,9 @@ await cdp('Page.enable'); await cdp('Runtime.enable');
 await cdp('Emulation.setDeviceMetricsOverride', { width: 540, height: 960, deviceScaleFactor: 2, mobile: false });
 await cdp('Page.addScriptToEvaluateOnNewDocument', { source: CLOCK });
 const q = seg ? `?seg=${encodeURIComponent(JSON.stringify(seg.seg))}&total=${seg.total}&dig=${encodeURIComponent(JSON.stringify(seg.dig || null))}` : '';
-await cdp('Page.navigate', { url: `http://127.0.0.1:8766/tools/promo/index.html${q}` });
-for (let i = 0; i < 100; i++) { await sleep(100); try { if (await js('!!window.__promoReady')) break; } catch {} }
+const PAGE = process.env.PAGE || 'tools/promo/index.html';
+await cdp('Page.navigate', { url: `http://127.0.0.1:8766/${PAGE}${q}` });
+for (let i = 0; i < 600; i++) { await sleep(100); try { if (await js('!!window.__promoReady')) break; } catch {} }
 await js('__tick(50); __tick(50); 0');
 await js('window.__promo.start(); 0');
 const total = await js('window.__promo.total');

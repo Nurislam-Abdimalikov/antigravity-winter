@@ -1,5 +1,25 @@
 # 🎬 Промо-ролик для TikTok и Reels
 
+Две версии: **v2** (`tools/promo/v2/`) — основная, с моушн-дизайном: 3D-окна в пространстве, движения камеры, кинетическая типографика шрифтом Unbounded, ночное небо с северным сиянием, снег в глубине, 3D-карусель сезонов, салют на весь кадр, трейлерный звук с битом и цветокоррекция. **v1** (файлы в этой папке) — простая версия: окно на весь экран с субтитрами.
+
+### v2 — быстро
+
+```bash
+python3 -m http.server 8766 &                                                   # из корня репозитория
+PAGE=tools/promo/v2/index.html OUTDIR=out2 node tools/promo/render.mjs frames seg.json 30
+python3 tools/promo/v2/mix.py
+cd tools/promo/out2 && ffmpeg -framerate 30 -i frames/f%05d.jpg -i mix.wav \
+  -filter_complex "[0:v]format=gbrp,split[a][b];[b]curves=all='0/0 0.55/0.05 1/1',gblur=sigma=16[g];[a][g]blend=all_mode=screen:all_opacity=0.30,eq=contrast=1.04:saturation=1.06,noise=alls=3:allf=t,format=yuv420p[v]" \
+  -map "[v]" -map 1:a -c:v libx264 -profile:v high -preset slow -crf 18 -maxrate 22M -bufsize 44M \
+  -af "loudnorm=I=-14:TP=-1.0:LRA=9" -c:a aac -b:a 192k -movflags +faststart -shortest antigravity-winter-promo-v2.mp4
+```
+
+Озвучка берётся из `tools/promo/out/voice.mp3`, тайминги — из `seg.json` (см. ниже). Цветокоррекция делается в RGB (`format=gbrp`), иначе наложение «screen» красит кадр в фиолетовый.
+
+---
+
+## v1
+
 Вертикальный ролик 1080×1920, 30 fps, около 33 секунд. На экране работает настоящий зимний слой (`src/winter-renderer.js` и `src/winter.css`), а не нарисованная анимация.
 
 | Файл | Что делает |
