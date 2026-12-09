@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru" class="dark" style="color-scheme: dark; --background:#141617; --foreground:#d4be98; --primary:#e78a4e; --secondary:rgb(255 255 255 / .075); --muted:rgb(255 255 255 / .042); --muted-foreground:#8a8f94; --border:rgb(255 255 255 / .06); --card:#1b1d1e; --sidebar:#17191a; --content:#141617;">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity Winter — демо</title>
+<link rel="stylesheet" href="winter.css">
+<style>
+  /* Имитация окна Antigravity: только для демо и скриншотов. Сам зимний слой — winter.css + winter-renderer.js. */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body { background: var(--background); color: var(--foreground); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif; }
+  .win { position: absolute; inset: 0; display: grid; grid-template-columns: 340px 1fr; grid-template-rows: 44px 1fr; }
+  .bar { grid-column: 1 / 3; display: flex; align-items: center; gap: 4px; padding: 0 14px; color: var(--muted-foreground); }
+  .lights { display: flex; gap: 8px; margin-right: 40px; } .lights i { width: 12px; height: 12px; border-radius: 50%; background: #3a3d40; display: block; }
+  .bar svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin: 0 6px; }
+  .bar .title { margin-left: 70px; color: var(--foreground); font-size: 14px; }
+  .bar .right { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+  .side { padding: 6px 10px 12px; display: flex; flex-direction: column; gap: 2px; background: var(--sidebar); }
+  .nav { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; color: var(--foreground); }
+  .nav.new { background: var(--secondary); border: 1px solid var(--border); }
+  .nav svg, .side .set svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+  .cap { color: var(--muted-foreground); font-size: 12px; padding: 18px 10px 6px; }
+  .conv { display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 8px; color: color-mix(in srgb, var(--foreground) 88%, transparent); white-space: nowrap; }
+  .conv span:last-child { color: var(--muted-foreground); font-size: 12.5px; }
+  .conv.on { background: var(--secondary); }
+  .side .set { margin-top: auto; display: flex; gap: 10px; align-items: center; padding: 8px 10px; }
+  .main { position: relative; margin: 0 12px 12px 0; border-radius: 14px; background: var(--content); border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; }
+  .chat { flex: 1; overflow: hidden; padding: 28px 44px 0; display: flex; flex-direction: column; gap: 18px; max-width: 900px; margin: 0 auto; width: 100%; }
+  .me { align-self: flex-end; max-width: 70%; background: var(--secondary); border: 1px solid var(--border); padding: 12px 16px; border-radius: 14px; }
+  .bot p { margin: 0 0 10px; } .bot b { color: #fff; }
+  pre { margin: 6px 0 0; padding: 14px 16px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); font: 12.5px/1.6 ui-monospace, "SF Mono", Menlo, monospace; color: #d7dde3; }
+  .k { color: #8EC5FF; } .s { color: #A8EBD9; } .f { color: #C7B8FF; } .n { color: #FFC9A0; }
+  .composer { margin: 14px auto 16px; width: calc(100% - 64px); max-width: 900px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); padding: 10px 12px; }
+  .composer [contenteditable] { min-height: 26px; outline: none; color: var(--foreground); padding: 4px 6px; }
+  .composer [contenteditable]:empty::before { content: attr(data-ph); color: var(--muted-foreground); }
+  .tools { display: flex; align-items: center; gap: 14px; color: var(--muted-foreground); font-size: 13px; padding: 6px 4px 0; }
+  .tools .send { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; background: #e7e7e7; }
+  .demo-note { position: fixed; right: 18px; bottom: 16px; z-index: 2147483601; font-size: 12px; color: #9DB5CC; background: rgba(8, 16, 30, .8); border: 1px solid rgba(127, 211, 255, .2); padding: 6px 10px; border-radius: 99px; }
+  .demo-note a { color: #FFD27A; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="bar">
+    <span class="lights"><i></i><i></i><i></i></span>
+    <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M10 5v14"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+    <span class="title">Новогодний лендинг</span>
+    <span class="right"><span data-testid="titlebar-more-actions">⋮</span><span>Open IDE</span>
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M15 4v16"/></svg></span>
+  </div>
+  <aside class="side">
+    <div class="nav new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New Conversation</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Automations</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M17 14v6M14 17h6"/></svg>Plugins</div>
+    <div class="cap">Conversations</div>
+    <div class="conv on"><span>Новогодний лендинг</span><span>2m</span></div>
+    <div class="conv"><span>Снежный шейдер на WebGL</span><span>1h</span></div>
+    <div class="conv"><span>Рефакторинг API заказов</span><span>3h</span></div>
+    <div class="conv"><span>Тёмная тема для дашборда</span><span>1d</span></div>
+    <div class="conv"><span>Бот для подарков коллегам</span><span>2d</span></div>
+    <div class="conv"><span>Миграция на Postgres 17</span><span>4d</span></div>
+    <div class="conv"><span>Анимация гирлянды на CSS</span><span>1w</span></div>
+    <div class="conv"><span>Тесты для корзины</span><span>2w</span></div>
+    <div class="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Settings</div>
+  </aside>
+  <main class="main">
+    <div class="chat">
+      <div class="me">Сделай лендинг к Новому году: падающий снег, гирлянда и обратный отсчёт.</div>
+      <div class="bot">
+        <p>Готово! Собрал страницу из трёх блоков: <b>герой со снегом</b>, <b>отсчёт до полуночи</b> и <b>форма подписки</b>. Снег рисуется на canvas и не мешает кликам.</p>
+        <pre><span class="k">export function</span> <span class="f">Countdown</span>() {
+  <span class="k">const</span> left = <span class="f">useTimeLeft</span>(<span class="s">'2027-01-01T00:00'</span>)
+  <span class="k">return</span> &lt;<span class="f">Tiles</span> days={left.d} hours={left.h} minutes={left.m} glow=<span class="s">"gold"</span> /&gt;
+}
+
+<span class="f">snow</span>({ flakes: <span class="n">160</span>, wind: <span class="n">0.4</span>, piles: <span class="k">true</span> })</pre>
+        <p style="margin-top:12px">Открой превью и подвигай мышкой — снежинки разлетаются от курсора.</p>
+      </div>
+    </div>
+    <div class="composer" data-testid="agent-input-box">
+      <div contenteditable="true" role="combobox" aria-label="Message input" data-ph="Ask anything, @ to mention, / for actions"></div>
+      <div class="tools"><span>＋</span><span>Agent · High</span><span class="send"></span></div>
+    </div>
+  </main>
+</div>
+<div class="demo-note">Демо в браузере · <a href="https://github.com/Nurislam-Abdimalikov/antigravity-winter">установить в Antigravity</a></div>
+
+<script>
+  // В приложении команды панели уходят в главный процесс Antigravity. В демо отвечаем на них здесь же.
+  const TAG = '❄agw:';
+  const DEFAULTS = { enabled: true, theme: true, snow: true, flakes: 150, mouse: true, clickBurst: true, piles: true, frost: true, icicles: true,
+    background: '', backgroundOpacity: 0.32, backgroundBlur: 0, backgroundBlend: 'screen', slideshow: false, slideshowSeconds: 60, kenBurns: true,
+    season: 'winter', weather: 'light', weatherCity: 'Москва', windMouse: true, dayNight: false, garland: true, garlandMode: 'twinkle', countdown: true,
+    fireworks: true, snowman: true, countdownTz: 'local', fireworksSound: true, agentReact: true, sendVortex: true, typingFlakes: true,
+    focusMode: true, fog: true, snowballs: true, sound: 'off', soundVolume: 0.35, clickSound: false, hotkey: true };
+  const PRESETS = {
+    cozy: { snow: true, weather: 'light', flakes: 120, garland: true, garlandMode: 'twinkle', sound: 'fire', soundVolume: 0.3, backgroundOpacity: 0.3, backgroundBlur: 0, frost: true, icicles: true, piles: true, fog: true, focusMode: true },
+    blizzard: { snow: true, weather: 'blizzard', flakes: 380, garland: false, sound: 'wind', soundVolume: 0.4, backgroundBlur: 4, frost: true, icicles: true, piles: true, fog: true },
+    minimal: { snow: true, weather: 'light', flakes: 50, garland: false, sound: 'off', frost: false, icicles: false, piles: false, clickBurst: false, typingFlakes: false, fog: false, snowman: false, backgroundOpacity: 0.12 },
+  };
+  const params = new URLSearchParams(location.search);
+  const cfg = Object.assign({}, DEFAULTS, JSON.parse(params.get('cfg') || '{}'));
+  const items = [];
+  const weather = { temp: -7, code: 73, wind: 9, isDay: false, geo: { name: 'Москва' } };
+  const state = () => ({ cfg, items, selected: cfg.background === 'none' ? 'none' : (items.find((i) => i.key === current) || {}).name || 'none', weather, autostart: false });
+  let current = null;
+  const push = () => window.__agyWinter && window.__agyWinter.ui.update(state());
+  const toast = (t) => window.__agyWinter && window.__agyWinter._test.toast(t);
+  const toB64 = (buf) => { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+  async function addMedia(name, blob, kind) {
+    const api = window.__agyWinter, key = 'demo:' + name + ':' + blob.size;
+    api.beginMedia(); api.addChunk(toB64(await blob.arrayBuffer())); api.finishMedia(blob.type || 'image/jpeg', kind, key);
+    let thumb = null;
+    if (kind === 'image') { const img = await createImageBitmap(blob); const c = document.createElement('canvas'); c.width = 240; c.height = 150;
+      const k = Math.max(240 / img.width, 150 / img.height); c.getContext('2d').drawImage(img, (240 - img.width * k) / 2, (150 - img.height * k) / 2, img.width * k, img.height * k);
+      thumb = c.toDataURL('image/png').split(',')[1]; }
+    items.unshift({ name, kind, thumb, key }); current = key; cfg.background = ''; push();
+  }
+  const origDebug = console.debug.bind(console);
+  console.debug = (m, ...rest) => {
+    if (typeof m !== 'string' || !m.startsWith(TAG)) return origDebug(m, ...rest);
+    const msg = JSON.parse(m.slice(TAG.length)), api = window.__agyWinter;
+    switch (msg.type) {
+      case 'hello': push(); break;
+      case 'set': cfg[msg.key] = msg.value; push(); break;
+      case 'preset': Object.assign(cfg, PRESETS[msg.name]); push(); api.init(cfg); break;
+      case 'select': if (msg.name === 'none') { cfg.background = 'none'; current = null; api.clearMedia(); } else { const it = items.find((i) => i.name === msg.name); if (it) { cfg.background = ''; current = it.key; api.useMedia(it.key); } } push(); break;
+      case 'pick': { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,video/*';
+        inp.onchange = () => { const f = inp.files[0]; if (f) addMedia(f.name, f, f.type.startsWith('video/') ? 'video' : 'image'); }; inp.click(); break; }
+      case 'remove': { const i = items.findIndex((x) => x.name === msg.name); if (i >= 0) items.splice(i, 1); push(); break; }
+      default: toast('В демо это недоступно — работает в приложении');
+    }
+  };
+</script>
+<script src="winter-renderer.js"></script>
+<script>
+  (async () => {
+    const api = window.__agyWinter;
+    document.documentElement.classList.add('agw-theme');
+    push(); api.init(cfg);
+    const res = await fetch('winter-night.jpg');
+    await addMedia('winter-night.jpg', await res.blob(), 'image');
+    api.init(cfg);
+    window.__demoReady = true;
+  })();
+</script>
+</body>
+</html>
