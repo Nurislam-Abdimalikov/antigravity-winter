@@ -2,6 +2,8 @@
 
 <img src="assets/banner.svg" alt="Antigravity Winter" width="100%">
 
+<b>🇷🇺 Русский</b> · <a href="README.en.md">🇬🇧 English</a>
+
 <br>
 
 **Зимний режим для [Google Antigravity](https://antigravity.google).**<br>
