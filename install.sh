@@ -86,8 +86,44 @@ EOF
 fi
 ok "Ярлык → ${c_dim}$LAUNCHER${c_off}"
 
-if [ "$OS" = "Darwin" ]; then KEYS="⌥⇧W"; WHERE="можно перетащить в Dock"; else KEYS="Alt+Shift+W"; WHERE="ищи в меню приложений"; fi
-printf "\n%sГотово!%s Открывай Antigravity через %sAntigravity Winter%s (%s).\n" "$c_gold" "$c_off" "$c_ice" "$c_off" "$WHERE"
+# --- сторож: зима появляется, как бы ни открыли Antigravity (Dock, Launchpad, Spotlight) ---
+if [ "$OS" = "Darwin" ]; then
+  WATCH="$HOME/Library/LaunchAgents/local.antigravity-winter.watch.plist"
+  mkdir -p "$HOME/Library/LaunchAgents"
+  launchctl bootout "gui/$(id -u)" "$WATCH" >/dev/null 2>&1 || true
+  cat > "$WATCH" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>local.antigravity-winter.watch</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/bash</string><string>$DIR/launch.sh</string><string>watch</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ProcessType</key><string>Background</string>
+  <key>LowPriorityIO</key><true/>
+</dict>
+</plist>
+EOF
+  launchctl bootstrap "gui/$(id -u)" "$WATCH" 2>/dev/null || launchctl load "$WATCH" 2>/dev/null || true
+else
+  WATCH="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/antigravity-winter-watch.desktop"
+  mkdir -p "$(dirname "$WATCH")"
+  cat > "$WATCH" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Antigravity Winter (сторож)
+Exec=bash "$DIR/launch.sh" watch
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+EOF
+  pgrep -f "launch.sh watch" >/dev/null || (nohup bash "$DIR/launch.sh" watch >/dev/null 2>&1 &)
+fi
+ok "Зима подключается к обычному Antigravity сама"
+
+if [ "$OS" = "Darwin" ]; then KEYS="⌥⇧W"; WHERE="или через ярлык Antigravity Winter"; else KEYS="Alt+Shift+W"; WHERE="или через ярлык Antigravity Winter"; fi
+printf "\n%sГотово!%s Открывай Antigravity как обычно — снег появится сам (%s).\n" "$c_gold" "$c_off" "$WHERE"
 printf "%sНастройки — снежинка ❄ в верхней панели Antigravity. Вкл/выкл — %s.%s\n\n" "$c_dim" "$KEYS" "$c_off"
 
 if [ "${1:-}" = "--open" ]; then

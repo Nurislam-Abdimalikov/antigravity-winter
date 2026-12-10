@@ -72,9 +72,39 @@ start() {
   ELECTRON_RUN_AS_NODE=1 "$BIN" "$DIR/attach.js" "$PORT" "$DIR/winter-main.js" >> "$LOG" 2>&1
 }
 
+# Подключить зиму к уже открытому Antigravity без перезапуска:
+# SIGUSR1 включает отладчик Node на 127.0.0.1:9229, attach.js загружает зиму и сразу его закрывает.
+port_busy() { (exec 3<>/dev/tcp/127.0.0.1/9229) 2>/dev/null; }
+hook() {
+  local pid="$1"
+  ps -o args= -p "$pid" 2>/dev/null | grep -q -- '--inspect' && return 0   # запущен ярлыком, подключится сам
+  if port_busy; then log "порт 9229 занят другой программой, пропускаю"; return 1; fi
+  log "подключаюсь к открытому Antigravity, pid $pid"
+  kill -USR1 "$pid" 2>/dev/null || return 1
+  for _ in $(seq 1 20); do port_busy && break; sleep 0.25; done
+  ELECTRON_RUN_AS_NODE=1 "$BIN" "$DIR/attach.js" 9229 "$DIR/winter-main.js" >> "$LOG" 2>&1
+}
+
+# Сторож: следит, когда Antigravity открывают как угодно (Dock, Launchpad, Spotlight), и подключает зиму.
+watch() {
+  local tried=""
+  log "сторож запущен"
+  while true; do
+    local pid; pid="$(main_pid)"
+    if [ -n "$pid" ] && [ "$pid" != "$tried" ] && [ "$(status)" = "running-plain" ]; then
+      sleep 3   # даём окну открыться
+      [ "$(main_pid)" = "$pid" ] && hook "$pid"
+      tried="$pid"
+    fi
+    sleep 2
+  done
+}
+
 case "$1" in
   status) status ;;
+  hook) p="$(main_pid)"; [ -n "$p" ] && [ "$(status)" = "running-plain" ] && hook "$p" ;;
+  watch) watch ;;
   start|"") start ;;
   restart) start force ;;
-  *) echo "usage: $0 [status|start|restart]"; exit 2 ;;
+  *) echo "usage: $0 [status|start|restart|hook|watch]"; exit 2 ;;
 esac

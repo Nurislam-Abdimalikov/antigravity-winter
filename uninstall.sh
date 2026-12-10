@@ -14,6 +14,10 @@ done
 for f in "$HOME/Library/LaunchAgents/local.antigravity-winter.plist" "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/antigravity-winter.desktop"; do
   [ -e "$f" ] && rm -f "$f" && ok "Автозапуск выключен"
 done
+WATCH="$HOME/Library/LaunchAgents/local.antigravity-winter.watch.plist"
+if [ -e "$WATCH" ]; then launchctl bootout "gui/$(id -u)" "$WATCH" >/dev/null 2>&1 || true; rm -f "$WATCH"; ok "Сторож остановлен"; fi
+WATCH="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/antigravity-winter-watch.desktop"
+if [ -e "$WATCH" ]; then rm -f "$WATCH"; pkill -f "launch.sh watch" 2>/dev/null || true; ok "Сторож остановлен"; fi
 
 if [ "${1:-}" = "--purge" ]; then
   rm -rf "$DIR" && ok "Папка $DIR удалена"

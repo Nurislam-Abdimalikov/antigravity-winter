@@ -138,7 +138,7 @@
 curl -fsSL https://raw.githubusercontent.com/Nurislam-Abdimalikov/antigravity-winter/main/install.sh | bash
 ```
 
-В `~/Applications` появится **Antigravity Winter** — открывай Antigravity через него (удобно перетащить в Dock вместо обычного значка). Если Antigravity уже открыт, ярлык предложит перезапустить его со снегом.
+Открывай Antigravity **как обычно** — из Dock, Launchpad или Spotlight: фоновый сторож заметит запуск и через пару секунд подключит зиму к уже открытому окну, без перезапуска. Ещё в `~/Applications` появится ярлык **Antigravity Winter** — он делает то же самое, если сторож выключен.
 
 ### 🪟 Windows
 
@@ -156,7 +156,7 @@ $f="$env:TEMP\aw-install.ps1"; irm https://raw.githubusercontent.com/Nurislam-Ab
 curl -fsSL https://raw.githubusercontent.com/Nurislam-Abdimalikov/antigravity-winter/main/install.sh | bash
 ```
 
-В меню приложений появится **Antigravity Winter**. Установщик ищет Antigravity в `~/.local/share/antigravity`, `/opt` и `/usr/share`. Если не нашёл — подскажи путь: `ANTIGRAVITY_BIN=/путь/к/antigravity bash install.sh`.
+Открывай Antigravity как обычно — сторож подключит зиму сам. В меню приложений появится и ярлык **Antigravity Winter**. Установщик ищет Antigravity в `~/.local/share/antigravity`, `/opt` и `/usr/share`. Если не нашёл — подскажи путь: `ANTIGRAVITY_BIN=/путь/к/antigravity bash install.sh`.
 
 <details>
 <summary><b>Установка из репозитория (любая система)</b></summary>
@@ -247,6 +247,7 @@ flowchart LR
 - **Панель** общается с главным процессом через консоль окна, а он сохраняет настройки, копирует фоны и запрашивает погоду.
 - **Погода** — [Open-Meteo](https://open-meteo.com), без ключей. Запрос уходит, только если ты сам вписал город.
 - **Отладочный порт** открыт только на `127.0.0.1` и закрывается примерно через секунду после запуска.
+- **Сторож** (`launch.sh watch`, на Mac — LaunchAgent `local.antigravity-winter.watch`) замечает обычный запуск Antigravity и включает отладчик сигналом `SIGUSR1` — на ту же секунду, только чтобы загрузить зиму.
 
 <br>
 

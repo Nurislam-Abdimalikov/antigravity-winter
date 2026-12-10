@@ -138,7 +138,7 @@ You need the **[Antigravity](https://antigravity.google)** app — the agent. An
 curl -fsSL https://raw.githubusercontent.com/Nurislam-Abdimalikov/antigravity-winter/main/install.sh | bash
 ```
 
-**Antigravity Winter** appears in `~/Applications` — open Antigravity through it (handy to drag it into the Dock instead of the regular icon). If Antigravity is already open, the launcher offers to restart it with snow.
+Open Antigravity **the usual way** — Dock, Launchpad or Spotlight: a background watcher notices it and hooks winter into the already open window within a couple of seconds, no restart. An **Antigravity Winter** launcher also appears in `~/Applications` and does the same if the watcher is off.
 
 ### 🪟 Windows
 
@@ -156,7 +156,7 @@ $f="$env:TEMP\aw-install.ps1"; irm https://raw.githubusercontent.com/Nurislam-Ab
 curl -fsSL https://raw.githubusercontent.com/Nurislam-Abdimalikov/antigravity-winter/main/install.sh | bash
 ```
 
-**Antigravity Winter** appears in your application menu. The installer looks for Antigravity in `~/.local/share/antigravity`, `/opt` and `/usr/share`. If it can't find it, point it there: `ANTIGRAVITY_BIN=/path/to/antigravity bash install.sh`.
+Open Antigravity the usual way — the watcher hooks winter in by itself. An **Antigravity Winter** launcher also appears in your application menu. The installer looks for Antigravity in `~/.local/share/antigravity`, `/opt` and `/usr/share`. If it can't find it, point it there: `ANTIGRAVITY_BIN=/path/to/antigravity bash install.sh`.
 
 <details>
 <summary><b>Install from the repository (any system)</b></summary>
@@ -247,6 +247,7 @@ flowchart LR
 - **The panel** talks to the main process through the window console; the main process saves settings, copies backgrounds and fetches the weather.
 - **Weather** comes from [Open-Meteo](https://open-meteo.com), no API keys. A request is only made if you typed in a city yourself.
 - **The debug port** listens on `127.0.0.1` only and closes about a second after launch.
+- **The watcher** (`launch.sh watch`; on a Mac the `local.antigravity-winter.watch` LaunchAgent) notices a normal Antigravity launch and turns the debugger on with `SIGUSR1` — for the same second, just to load winter.
 
 <br>
 
